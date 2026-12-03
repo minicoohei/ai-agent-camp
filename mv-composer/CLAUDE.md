@@ -99,9 +99,9 @@
 - **ルール**: i18nテキストオブジェクトには `t` を使う。map コールバックには `row`, `item`, `entry` 等を使う
 
 #### ナレーション多言語化
-- **EN/ES**: ElevenLabs `eleven_multilingual_v2` + Chris voice (`iP95p4xoKVk53GoZ742B`) — 英語・スペイン語両方対応
+- **EN/ES**: ElevenLabs `eleven_multilingual_v2` + Caleb voice (`AaOhDHYJ1XLZk74lXhdE`, official replacement for expiring Chris) — 英語・スペイン語両方対応
 - **JP**: Masa voice (`StTDrGrPSyfaHGmzwXbj`)
-- **Voice ID は完全な文字列を使う**: 切り詰めると ElevenLabs API が 404 を返す（`iP95p4xoKVk5` NG → `iP95p4xoKVk53GoZ742B` OK）
+- **Voice ID は完全な文字列を使う**: 切り詰めると ElevenLabs API が 404 を返す（`AaOhDHYJ1XLZ` NG → `AaOhDHYJ1XLZk74lXhdE` OK）
 - EN/ES のナレーションは具体的金額を避け一般表現にすると、価格変更時にナレーション再生成が不要
 - Gemini QA は全言語・全クリップ必須。EN/ES でも意味が変わっていないか書き起こし確認
 
