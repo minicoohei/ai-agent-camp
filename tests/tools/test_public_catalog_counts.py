@@ -46,7 +46,7 @@ def _core_module_ids() -> list[str]:
 def test_manifest_start_lesson_snapshot():
     ids = _manifest_start_ids()
     assert len(ids) == len(set(ids))
-    assert len(ids) == 138, (
+    assert len(ids) == 139, (
         f"start-* count in lessons.manifest.yaml is {len(ids)}; "
         "update the public README figures if this snapshot changes"
     )

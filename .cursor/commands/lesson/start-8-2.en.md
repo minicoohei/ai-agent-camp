@@ -1,32 +1,33 @@
 ---
 description: "Lesson command"
 chapter: "courses/aiagent/lesson03-core/module08-data-analysis"
-prerequisites: ["start-8-1"]
-duration: "~30 min"
+duration: "~25 min"
+prerequisites: ["start-0-3"]
 level: "intermediate"
-tags: ["data", "bigquery", "eda", "analysis"]
-nonInteractiveMode: deferred
+tags: ["data", "bigquery", "gcp", "authentication"]
+nonInteractiveMode: incompatible
 ---
-# 🎓 Lesson 8-2: Running EDA (Exploratory Data Analysis)
+# 🎓 Lesson 8-2: BigQuery Connection and Authentication Setup
 
 ## 📍 What You'll Do
 
-**Lesson 8-2: EDA with BigQuery** !
+**Lesson 8-2: BigQuery Connection and Authentication Setup** !
 
 | Item | Details |
 |------|------|
-| Goal | Perform EDA on GA4 sample data to understand basic statistics, missing values, and distributions |
-| Duration | ~30 min |
-| Skills used | data-analyst, BigQuery |
-| Prerequisites | Lesson 8-1 completed, BigQuery connected |
+| Goal | Configure GCP authentication, connect to BigQuery, and access public datasets |
+| Duration | ~25 min |
+| Skills used | bigquery-auth, gcloud CLI |
+| Prerequisites | Access to a Google Cloud project, Python 3.8+, gcloud CLI installed |
 | Course page | [Module 8: Data Analysis](https://ai-agent.camp/en/course/module-8) alongside this lesson |
 
 **Session flow:**
-1. Understand the dataset overview
-2. Check basic statistics and missing values
-3. Visualize distributions
+1. Verify GCP authentication
+2. Execute authentication (if not configured)
+3. BigQuery connection test
+4. Access public datasets
 
-By the end of this session, you will be able to explore BigQuery data.
+By the end of this session, you will be able to execute queries in BigQuery.
 
 > **💡 Hint**: If the AI response stops midway, type "please continue" or "keep going" to resume. This is a Cursor behavior, not a malfunction.
 
@@ -60,14 +61,14 @@ Let's first check that everything is ready.
 
 ---
 
-## 🚀 Step 1: Verify Table Schema
+## 🚀 Step 1: Verify GCP Authentication
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 1: Verify Table Schema",
+  "title": "🚀 Step 1: Verify GCP Authentication",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -82,34 +83,32 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
-```text
-Please check the GA4 table structure in the BigQuery public dataset.
+```
+Please check the GCP (Google Cloud Platform) authentication status.
 
-Table: bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210101
+Items to check:
+1. Whether gcloud CLI is installed
+2. Current authenticated account
+3. Current project ID
+4. Application Default Credentials (ADC) status
 
-Information to display:
-- Number of rows in the table
-- Number of columns
-- Name, data type, and description of each column
-
-Please explain the key columns (event_timestamp, event_name, user_pseudo_id,
-geo.country, device.browser, ecommerce) in detail.
+If there are any issues, please provide solutions.
 ```
 
-**Expected result:** Table schema information is organized and displayed.
+**Expected result:** The authentication status is displayed, and setup steps are provided as needed.
 
 ---
 
-## 🚀 Step 2: Calculate Basic Statistics
+## 🚀 Step 2: Run Authentication (If Not Configured)
 
-Calculate basic statistics of the data:
+If authentication is not configured, set it up with the following prompt:
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 2: Calculate Basic Statistics",
+  "title": "🚀 Step 2: Run Authentication (If Not Configured)",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -124,35 +123,31 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
-```text
-Please calculate basic statistics for the GA4 sample data.
+```
+Please configure authentication to access BigQuery.
 
-Period: 2021-01-01 to 2021-01-03
+Authentication to run:
+1. gcloud auth login (main authentication)
+2. gcloud auth application-default login (for Python SDK)
 
-Statistics to calculate:
-- Total number of events
-- Number of unique users
-- Number of sessions
-- Most common events
-- First and last event timestamps
-
-Please display the results clearly.
+Please execute each command and
+confirm whether they succeeded.
 ```
 
-**Expected result:** Basic statistics are displayed in table format.
+**Expected result:** The browser opens and authentication with your Google account is completed.
 
 ---
 
-## 🚀 Step 3: Check Missing Values
+## 🚀 Step 3: BigQuery Connection Test
 
-Check for missing values to verify data quality:
+After authentication is complete, test the BigQuery connection:
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 3: Check Missing Values",
+  "title": "🚀 Step 3: BigQuery Connection Test",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -167,36 +162,34 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
-```text
-Please check for missing values in the GA4 data.
+```
+Please run a BigQuery connection test.
 
-Target date: 2021-01-01
+Test contents:
+1. Initialize BigQuery Python client
+2. Get current project ID
+3. Execute a simple test query
 
-Columns to check:
-- user_pseudo_id
-- event_name
-- geo.country
-- device.browser
-- ecommerce.purchase_revenue
-
-Please calculate the missing count and missing rate for each column,
-and provide insights on data quality.
+Test query:
+SELECT CURRENT_TIMESTAMP() as current_time,
+       @@project_id as project_id,
+       "connection_success" as status
 ```
 
-**Expected result:** The missing rate for each column and data quality considerations are displayed.
+**Expected result:** A connection success message and the project ID are displayed.
 
 ---
 
-## 🚀 Step 4: Check Categorical Data Distribution
+## 🚀 Step 4: Access Public Datasets
 
-Check the distribution of events and regions:
+Access the Google public dataset (GA4 E-commerce sample):
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 4: Check Categorical Data Distribution",
+  "title": "🚀 Step 4: Access Public Datasets",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -211,65 +204,20 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
-```text
-Please analyze the distribution of categorical variables in the GA4 data.
+```
+Please verify access to the BigQuery public dataset
+(GA4 E-commerce sample).
 
-1. Event type distribution (TOP 15)
-   - Event name, count, unique users, percentage
+Test query:
+SELECT
+    COUNT(*) as event_count,
+    COUNT(DISTINCT user_pseudo_id) as unique_users
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210101`
 
-2. User distribution by country (TOP 10)
-   - Country name, event count, unique users, average revenue
-
-3. Browser usage breakdown (TOP 10)
-   - Browser name, event count, percentage
-
-Please display each analysis result in table format.
+Please display the results.
 ```
 
-**Expected result:** The distribution of each category is displayed in an organized table.
-
----
-
-## 🚀 Step 5: Time Series Analysis
-
-Analyze daily and hourly trends:
-
-Use AskQuestion to choose "Proceed / Just review the example / Skip".
-
-**AskQuestion configuration:**
-```json
-{
-  "title": "🚀 Step 5: Time Series Analysis",
-  "questions": [{
-    "id": "step_action",
-    "prompt": "What would you like to do with this step?",
-    "options": [
-      {"id": "practice", "label": "Proceed"},
-      {"id": "review", "label": "Just review the example"},
-      {"id": "skip", "label": "Skip"}
-    ]
-  }]
-}
-```
-
-**Guidance after selection:**
-Input:
-```text
-Please perform a time series analysis on the GA4 data.
-
-Period: 2021-01-01 to 2021-01-10
-
-Analysis contents:
-1. Daily aggregation
-   - Date, total events, unique users, sessions, revenue
-
-2. Hourly trends
-   - Event count and user count per time slot (0-23h)
-
-Please display the results and provide insights on trends.
-```
-
-**Expected result:** Time series data and trend analysis are displayed.
+**Expected result:** Event count and user count from the GA4 sample dataset are displayed.
 
 ---
 
@@ -285,90 +233,80 @@ Use AskQuestion to select the issue, then follow the guidance.
     "id": "trouble",
     "prompt": "Select the issue that applies",
     "options": [
-      {"id": "trouble_1", "label": "Query times out"},
-      {"id": "trouble_2", "label": "Quota exceeded error"},
-      {"id": "trouble_3", "label": "Don't know how to handle NULL"},
-      {"id": "trouble_4", "label": "Cannot access nested columns"}
+      {"id": "trouble_1", "label": "gcloud: command not found"},
+      {"id": "trouble_2", "label": "File xxx was not found"},
+      {"id": "trouble_3", "label": "403 Forbidden / Permission denied"},
+      {"id": "trouble_4", "label": "Reauthentication needed"}
     ]
   }]
 }
 ```
 
 
-### Issue 1: "Query times out"
-**Cause:** Data volume is too large
+### Issue 1: "gcloud: command not found"
+**Cause:** gcloud CLI is not installed
 **Solution prompt:**
-```text
-Please improve query performance.
-Consider the following methods:
-- Narrow the date range
-- Add a LIMIT clause
-- Use sampling
+```
+Please show me how to install gcloud CLI (Google Cloud SDK).
+Please provide the steps for macOS.
 ```
 
-### Issue 2: "Quota exceeded error"
-**Cause:** BigQuery quota exceeded
+### Issue 2: "File xxx was not found"
+**Cause:** The GOOGLE_APPLICATION_CREDENTIALS environment variable points to an invalid path
 **Solution prompt:**
-```text
-A BigQuery quota error occurred.
-Please show me how to reduce query costs.
-Also, please show me how to check current quota usage.
+```
+Please check the GOOGLE_APPLICATION_CREDENTIALS environment variable.
+If an invalid value is set, please show me how to clear it.
 ```
 
-### Issue 3: "Don't know how to handle NULLs"
-**Cause:** Unknown how to aggregate NULL values
+### Issue 3: "403 Forbidden / Permission denied"
+**Cause:** No BigQuery permissions
 **Solution prompt:**
-```text
-Please show me how to handle NULL values in BigQuery.
-- Count NULLs with COUNTIF
-- Replace NULLs with COALESCE
-- Convert to NULL with NULLIF
+```
+Please tell me the IAM permissions required to access BigQuery.
+Also, please show me how to check the permissions set on the current account.
 ```
 
-### Issue 4: "Cannot access nested columns"
-**Cause:** Don't know STRUCT/ARRAY type syntax
+### Issue 4: "Reauthentication needed"
+**Cause:** Authentication token expired
 **Solution prompt:**
-```text
-Please show me how to access nested columns (STRUCT type)
-in BigQuery.
-Example: geo.country, device.browser, ecommerce.purchase_revenue
+```
+The BigQuery authentication token has expired.
+Please re-authenticate.
+```
+
+### Resetting ADC Authentication
+If `GOOGLE_APPLICATION_CREDENTIALS` points to an old path:
+```bash
+unset GOOGLE_APPLICATION_CREDENTIALS
+gcloud auth application-default login
 ```
 
 ---
 
 ## ✅ Checkpoint
-- [ ] Verified table schema
-- [ ] Calculated basic statistics
-- [ ] Checked missing values
-- [ ] Checked categorical data distribution
-- [ ] Analyzed time series data
-- [ ] Understood e-commerce data characteristics
+- [ ] gcloud CLI is installed
+- [ ] Authentication completed with gcloud auth login
+- [ ] ADC configured with gcloud auth application-default login
+- [ ] BigQuery client initialized
+- [ ] Test query executed successfully
+- [ ] Accessed public dataset (GA4 Sample)
 
 ---
 
-## 📚 Common EDA Patterns
+## 📚 Supplementary: Multi-Project Environment
 
-### Check Distribution
-```sql
-SELECT column_name, COUNT(*) as count
-FROM table
-GROUP BY column_name
-ORDER BY count DESC
+When managing multiple GCP projects:
+
 ```
+Please show me how to create gcloud configuration profiles
+for managing multiple GCP projects.
 
-### Time Series Trends
-```sql
-SELECT DATE(timestamp) as date, COUNT(*) as count
-FROM table
-GROUP BY date
-ORDER BY date
-```
+Example:
+- project-a: development environment
+- project-b: production environment
 
-### Preparation for Correlation Analysis
-```sql
-SELECT column_a, column_b, COUNT(*) as count
-FROM table
-GROUP BY column_a, column_b
+Please also show me how to switch between profiles.
 ```
 
 
@@ -379,7 +317,7 @@ GROUP BY column_a, column_b
 The deliverables for this lesson are terminal outputs.
 
 ### Expected Output Example
-```text
+```
 ┌─────────────────────────────────────┐
 │  Command execution result               │
 │  Status: ✅ Success                      │
@@ -394,7 +332,7 @@ The deliverables for this lesson are terminal outputs.
 ## ✅ Completion Check
 Paste the following into chat to verify completion:
 
-```text
+```
 # Completion check: Please verify that the expected output files have been generated in the output/ folder.
 ```
 

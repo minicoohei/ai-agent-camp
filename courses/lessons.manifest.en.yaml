@@ -291,28 +291,34 @@
 
 # === Module 8: Data Analysis ===
 - lessonId: start-8-1
-  title: "BigQuery connection and authentication setup"
+  title: "Import Excel and spreadsheet data into Marimo"
   chapterRef: "courses/aiagent/lesson03-core/module08-data-analysis"
   module: 8
   lesson: 1
 
 - lessonId: start-8-2
-  title: "Run EDA (exploratory data analysis)"
+  title: "BigQuery connection and authentication setup"
   chapterRef: "courses/aiagent/lesson03-core/module08-data-analysis"
   module: 8
   lesson: 2
 
 - lessonId: start-8-3
-  title: "Interactive analysis with Marimo notebooks"
+  title: "Run EDA (exploratory data analysis)"
   chapterRef: "courses/aiagent/lesson03-core/module08-data-analysis"
   module: 8
   lesson: 3
 
 - lessonId: start-8-4
-  title: "Data visualization and dashboard creation"
+  title: "Interactive analysis with Marimo notebooks"
   chapterRef: "courses/aiagent/lesson03-core/module08-data-analysis"
   module: 8
   lesson: 4
+
+- lessonId: start-8-5
+  title: "Data visualization and dashboard creation"
+  chapterRef: "courses/aiagent/lesson03-core/module08-data-analysis"
+  module: 8
+  lesson: 5
 
 # === Module 9: Slack ===
 - lessonId: start-9-1

@@ -130,7 +130,7 @@ AIエージェントを「専門家向けのツール」から「すべての職
 📚 **包括的なカリキュラム**
 - 公式Webカタログ [ai-agent.camp](https://ai-agent.camp)（2026-08-31 時点）：**47モジュール**、FAQ の修了目安は約 **50〜60時間**
 - このリポジトリ：Foundation 26チャプター、Setup 6チャプター、コアモジュール 26個（番号は 1–25 と 29。26–28 は欠番）、演習 4チャプター — 合計 **62** チャプター
-- [`courses/lessons.manifest.yaml`](courses/lessons.manifest.yaml) の実行可能な `start-*` レッスンは **138** 件
+- [`courses/lessons.manifest.yaml`](courses/lessons.manifest.yaml) の実行可能な `start-*` レッスンは **139** 件
 - `course.yaml` の見積もりは **50時間**。公開 FAQ は Web カタログ全体を 50〜60時間としています
 
 🔒 **セキュリティとベストプラクティス**
@@ -304,7 +304,7 @@ codex
 >
 > [AI Agent Camp](https://ai-agent.camp) が公式の Web コースです。2026-08-31 時点の公開カタログは **47モジュール**、FAQ の修了目安は約 **50〜60時間** です。サイトでは 24/7 AIチューターと環境構築用デスクトップアプリも利用できます。
 >
-> このリポジトリは Cursor / Claude Code / Codex 向けのワークスペースです。`start-*` レッスンは **138** 件（`courses/lessons.manifest.yaml`）です。Copilot / ACP はこのリポジトリの第一級トラックではありません。
+> このリポジトリは Cursor / Claude Code / Codex 向けのワークスペースです。`start-*` レッスンは **139** 件（`courses/lessons.manifest.yaml`）です。Copilot / ACP はこのリポジトリの第一級トラックではありません。
 >
 > 👉 **[ai-agent.camp で学習を始める](https://ai-agent.camp)**
 
@@ -400,7 +400,7 @@ AIエージェントを実際に使うための準備です。
 | **5** | **PPTX 解析・編集** | pptx-analyzer, pptx-creator, pptx-converter | 2 | ⭐⭐ |
 | **6** | **エージェント開発** | Commands/Skills 作成、カスタマイズ | 9 | ⭐⭐⭐⭐ |
 | **7** | **Skill/Commands** | Skill設計、SKILL.md実装、テスト、デザインパターン | 8 | ⭐⭐⭐⭐ |
-| **8** | **データ分析・EDA** | data-analyst, BigQuery, Marimo | 4 | ⭐⭐⭐ |
+| **8** | **データ分析・EDA** | data-analyst, BigQuery, Marimo | 5 | ⭐⭐⭐ |
 | **9** | **Slack 連携** | slack-search, check-inbox, task-manager | 3 | ⭐ |
 | **10** | **GAS 自動化** | gas-clasp-ops, Calendar, Sheets | 4 | ⭐⭐⭐ |
 | **11** | **GitHub Actions** | Workflow, Secrets, CI/CD | 5 | ⭐⭐⭐ |
@@ -420,7 +420,7 @@ AIエージェントを実際に使うための準備です。
 | **25** | **Google Ads** | Google Ads API | 1 | ⭐⭐ |
 | **29** | **slide-forge** | スライド生成・改訂 | 4 | ⭐⭐ |
 
-**このリポジトリ:** `start-*` レッスン 138 件（Module 0 のセットアップを含む）。**Web コースの公開カタログ**（[ai-agent.camp](https://ai-agent.camp)、2026-08-31 時点）: 47モジュール、FAQ の修了目安は約 50〜60時間。
+**このリポジトリ:** `start-*` レッスン 139 件（Module 0 のセットアップを含む）。**Web コースの公開カタログ**（[ai-agent.camp](https://ai-agent.camp)、2026-08-31 時点）: 47モジュール、FAQ の修了目安は約 50〜60時間。
 
 ### 学習オプション
 
@@ -492,7 +492,7 @@ ai-agent-camp/
 │   │   ├── /start-5-1 ~ /start-5-2    # Module 5: PPTX
 │   │   ├── /start-6-1 ~ /start-6-9    # Module 6: エージェント開発
 │   │   ├── /start-7-1 ~ /start-7-8    # Module 7: Skill/Commands
-│   │   ├── /start-8-1 ~ /start-8-4    # Module 8: データ分析
+│   │   ├── /start-8-1 ~ /start-8-5    # Module 8: データ分析
 │   │   ├── /start-9-1 ~ /start-9-3    # Module 9: Slack連携
 │   │   ├── /start-10-1 ~ /start-10-4  # Module 10: GAS
 │   │   ├── /start-11-1 ~ /start-11-5  # Module 11: GitHub Actions

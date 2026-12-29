@@ -8348,6 +8348,57 @@
     },
     {
       "kind": "lesson",
+      "canonicalId": "start-8-5.en",
+      "aliases": [
+        "/start-8-5.en",
+        "start-8-5.en",
+        "/lesson/start-8-5.en"
+      ],
+      "sourcePath": ".cursor/commands/lesson/start-8-5.en.md",
+      "codexRoute": {
+        "handler": "aiagent-lesson-runner",
+        "mode": "lesson",
+        "target": "start-8-5.en"
+      },
+      "expectedHandler": "aiagent-lesson-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "lesson",
+      "canonicalId": "start-8-5.es",
+      "aliases": [
+        "/start-8-5.es",
+        "start-8-5.es",
+        "/lesson/start-8-5.es"
+      ],
+      "sourcePath": ".cursor/commands/lesson/start-8-5.es.md",
+      "codexRoute": {
+        "handler": "aiagent-lesson-runner",
+        "mode": "lesson",
+        "target": "start-8-5.es"
+      },
+      "expectedHandler": "aiagent-lesson-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "lesson",
+      "canonicalId": "start-8-5",
+      "aliases": [
+        "/start-8-5",
+        "start-8-5",
+        "/lesson/start-8-5"
+      ],
+      "sourcePath": ".cursor/commands/lesson/start-8-5.md",
+      "codexRoute": {
+        "handler": "aiagent-lesson-runner",
+        "mode": "lesson",
+        "target": "start-8-5"
+      },
+      "expectedHandler": "aiagent-lesson-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "lesson",
       "canonicalId": "start-9-1.en",
       "aliases": [
         "/start-9-1.en",
@@ -8866,6 +8917,534 @@
         "handler": "aiagent-utility-runner",
         "mode": "utility",
         "target": "module-24-soql"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-calendar.en",
+      "aliases": [
+        "/module-4-calendar.en",
+        "module-4-calendar.en"
+      ],
+      "sourcePath": ".cursor/commands/module-4-calendar.en.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-calendar.en"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-calendar.es",
+      "aliases": [
+        "/module-4-calendar.es",
+        "module-4-calendar.es"
+      ],
+      "sourcePath": ".cursor/commands/module-4-calendar.es.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-calendar.es"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-calendar",
+      "aliases": [
+        "/module-4-calendar",
+        "module-4-calendar"
+      ],
+      "sourcePath": ".cursor/commands/module-4-calendar.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-calendar"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-drive.en",
+      "aliases": [
+        "/module-4-drive.en",
+        "module-4-drive.en"
+      ],
+      "sourcePath": ".cursor/commands/module-4-drive.en.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-drive.en"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-drive.es",
+      "aliases": [
+        "/module-4-drive.es",
+        "module-4-drive.es"
+      ],
+      "sourcePath": ".cursor/commands/module-4-drive.es.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-drive.es"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-drive",
+      "aliases": [
+        "/module-4-drive",
+        "module-4-drive"
+      ],
+      "sourcePath": ".cursor/commands/module-4-drive.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-drive"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-gas.en",
+      "aliases": [
+        "/module-4-gas.en",
+        "module-4-gas.en"
+      ],
+      "sourcePath": ".cursor/commands/module-4-gas.en.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-gas.en"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-gas.es",
+      "aliases": [
+        "/module-4-gas.es",
+        "module-4-gas.es"
+      ],
+      "sourcePath": ".cursor/commands/module-4-gas.es.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-gas.es"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-gas",
+      "aliases": [
+        "/module-4-gas",
+        "module-4-gas"
+      ],
+      "sourcePath": ".cursor/commands/module-4-gas.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-gas"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-gcp-appendix.en",
+      "aliases": [
+        "/module-4-gcp-appendix.en",
+        "module-4-gcp-appendix.en"
+      ],
+      "sourcePath": ".cursor/commands/module-4-gcp-appendix.en.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-gcp-appendix.en"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-gcp-appendix.es",
+      "aliases": [
+        "/module-4-gcp-appendix.es",
+        "module-4-gcp-appendix.es"
+      ],
+      "sourcePath": ".cursor/commands/module-4-gcp-appendix.es.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-gcp-appendix.es"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-gcp-appendix",
+      "aliases": [
+        "/module-4-gcp-appendix",
+        "module-4-gcp-appendix"
+      ],
+      "sourcePath": ".cursor/commands/module-4-gcp-appendix.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-gcp-appendix"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-gcp-quick.en",
+      "aliases": [
+        "/module-4-gcp-quick.en",
+        "module-4-gcp-quick.en"
+      ],
+      "sourcePath": ".cursor/commands/module-4-gcp-quick.en.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-gcp-quick.en"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-gcp-quick.es",
+      "aliases": [
+        "/module-4-gcp-quick.es",
+        "module-4-gcp-quick.es"
+      ],
+      "sourcePath": ".cursor/commands/module-4-gcp-quick.es.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-gcp-quick.es"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-gcp-quick",
+      "aliases": [
+        "/module-4-gcp-quick",
+        "module-4-gcp-quick"
+      ],
+      "sourcePath": ".cursor/commands/module-4-gcp-quick.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-gcp-quick"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-gmail.en",
+      "aliases": [
+        "/module-4-gmail.en",
+        "module-4-gmail.en"
+      ],
+      "sourcePath": ".cursor/commands/module-4-gmail.en.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-gmail.en"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-gmail.es",
+      "aliases": [
+        "/module-4-gmail.es",
+        "module-4-gmail.es"
+      ],
+      "sourcePath": ".cursor/commands/module-4-gmail.es.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-gmail.es"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-gmail",
+      "aliases": [
+        "/module-4-gmail",
+        "module-4-gmail"
+      ],
+      "sourcePath": ".cursor/commands/module-4-gmail.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-gmail"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-google-auth.en",
+      "aliases": [
+        "/module-4-google-auth.en",
+        "module-4-google-auth.en"
+      ],
+      "sourcePath": ".cursor/commands/module-4-google-auth.en.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-google-auth.en"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-google-auth.es",
+      "aliases": [
+        "/module-4-google-auth.es",
+        "module-4-google-auth.es"
+      ],
+      "sourcePath": ".cursor/commands/module-4-google-auth.es.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-google-auth.es"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-google-auth",
+      "aliases": [
+        "/module-4-google-auth",
+        "module-4-google-auth"
+      ],
+      "sourcePath": ".cursor/commands/module-4-google-auth.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-google-auth"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-sheets.en",
+      "aliases": [
+        "/module-4-sheets.en",
+        "module-4-sheets.en"
+      ],
+      "sourcePath": ".cursor/commands/module-4-sheets.en.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-sheets.en"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-sheets.es",
+      "aliases": [
+        "/module-4-sheets.es",
+        "module-4-sheets.es"
+      ],
+      "sourcePath": ".cursor/commands/module-4-sheets.es.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-sheets.es"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-4-sheets",
+      "aliases": [
+        "/module-4-sheets",
+        "module-4-sheets"
+      ],
+      "sourcePath": ".cursor/commands/module-4-sheets.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-4-sheets"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-5-pptx-analyzer.en",
+      "aliases": [
+        "/module-5-pptx-analyzer.en",
+        "module-5-pptx-analyzer.en"
+      ],
+      "sourcePath": ".cursor/commands/module-5-pptx-analyzer.en.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-5-pptx-analyzer.en"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-5-pptx-analyzer.es",
+      "aliases": [
+        "/module-5-pptx-analyzer.es",
+        "module-5-pptx-analyzer.es"
+      ],
+      "sourcePath": ".cursor/commands/module-5-pptx-analyzer.es.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-5-pptx-analyzer.es"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-5-pptx-analyzer",
+      "aliases": [
+        "/module-5-pptx-analyzer",
+        "module-5-pptx-analyzer"
+      ],
+      "sourcePath": ".cursor/commands/module-5-pptx-analyzer.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-5-pptx-analyzer"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-5-pptx-converter.en",
+      "aliases": [
+        "/module-5-pptx-converter.en",
+        "module-5-pptx-converter.en"
+      ],
+      "sourcePath": ".cursor/commands/module-5-pptx-converter.en.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-5-pptx-converter.en"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-5-pptx-converter.es",
+      "aliases": [
+        "/module-5-pptx-converter.es",
+        "module-5-pptx-converter.es"
+      ],
+      "sourcePath": ".cursor/commands/module-5-pptx-converter.es.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-5-pptx-converter.es"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-5-pptx-converter",
+      "aliases": [
+        "/module-5-pptx-converter",
+        "module-5-pptx-converter"
+      ],
+      "sourcePath": ".cursor/commands/module-5-pptx-converter.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-5-pptx-converter"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-5-pptx-creator.en",
+      "aliases": [
+        "/module-5-pptx-creator.en",
+        "module-5-pptx-creator.en"
+      ],
+      "sourcePath": ".cursor/commands/module-5-pptx-creator.en.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-5-pptx-creator.en"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-5-pptx-creator.es",
+      "aliases": [
+        "/module-5-pptx-creator.es",
+        "module-5-pptx-creator.es"
+      ],
+      "sourcePath": ".cursor/commands/module-5-pptx-creator.es.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-5-pptx-creator.es"
+      },
+      "expectedHandler": "aiagent-utility-runner",
+      "status": "ready"
+    },
+    {
+      "kind": "utility",
+      "canonicalId": "module-5-pptx-creator",
+      "aliases": [
+        "/module-5-pptx-creator",
+        "module-5-pptx-creator"
+      ],
+      "sourcePath": ".cursor/commands/module-5-pptx-creator.md",
+      "codexRoute": {
+        "handler": "aiagent-utility-runner",
+        "mode": "utility",
+        "target": "module-5-pptx-creator"
       },
       "expectedHandler": "aiagent-utility-runner",
       "status": "ready"

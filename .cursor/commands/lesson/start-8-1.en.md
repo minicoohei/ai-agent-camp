@@ -1,35 +1,37 @@
 ---
 description: "Lesson command"
 chapter: "courses/aiagent/lesson03-core/module08-data-analysis"
-duration: "~25 min"
+duration: "~20 min"
 prerequisites: ["start-0-3"]
-level: "intermediate"
-tags: ["data", "bigquery", "gcp", "authentication"]
-nonInteractiveMode: incompatible
+level: "beginner"
+tags: ["data", "marimo", "excel", "spreadsheet"]
+nonInteractiveMode: deferred
 ---
-# 🎓 Lesson 8-1: BigQuery Connection and Authentication Setup
+# 🎓 Lesson 8-1: Import Excel and Spreadsheet Data into Marimo
 
 ## 📍 What You'll Do
 
-**Lesson 8-1: BigQuery Connection and Authentication Setup** !
+Welcome to **Lesson 8-1: Import Excel and Spreadsheet Data into Marimo**!
 
 | Item | Details |
 |------|------|
-| Goal | Configure GCP authentication, connect to BigQuery, and access public datasets |
-| Duration | ~25 min |
-| Skills used | bigquery-auth, gcloud CLI |
-| Prerequisites | Access to a Google Cloud project, Python 3.8+, gcloud CLI installed |
+| Goal | Load spreadsheet data into a Marimo notebook and check its contents |
+| Duration | ~20 min |
+| Tools used | pandas, openpyxl, marimo |
+| Prerequisites | A working Python virtual environment (no Google Cloud needed) |
 | Course page | [Module 8: Data Analysis](https://ai-agent.camp/en/course/module-8) alongside this lesson |
 
 **Session flow:**
-1. Verify GCP authentication
-2. Execute authentication (if not configured)
-3. BigQuery connection test
-4. Access public datasets
+1. Set up the environment
+2. Create fictional customer data
+3. Load it with pandas and inspect it
+4. Bring it into a Marimo notebook
 
-By the end of this session, you will be able to execute queries in BigQuery.
+By the end of this session, you can work with your spreadsheet data in Marimo.
 
-> **💡 Hint**: If the AI response stops midway, type "please continue" or "keep going" to resume. This is a Cursor behavior, not a malfunction.
+> **⚠️ Data handling**: This lesson uses fictional data. Keep data that identifies real people out of it.
+
+> **💡 Hint**: If the AI response stops midway, type "please continue" to resume.
 
 ---
 
@@ -47,7 +49,6 @@ Let's first check that everything is ready.
     "options": [
       {"id": "ready", "label": "Ready! Let's start"},
       {"id": "check_prereq", "label": "Check prerequisites"},
-      {"id": "view_html", "label": "View the course page first"},
       {"id": "different_lesson", "label": "Go to a different lesson"}
     ]
   }]
@@ -55,20 +56,19 @@ Let's first check that everything is ready.
 ```
 
 (ready → Go to Step 1)
-(check_prereq → Run prerequisite verification)
-(view_html → Show course page path)
+(check_prereq → Run `python --version` and explain the result)
 (different_lesson → Display module list)
 
 ---
 
-## 🚀 Step 1: Verify GCP Authentication
+## 🚀 Step 1: Set Up the Environment
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 1: Verify GCP Authentication",
+  "title": "🚀 Step 1: Set Up the Environment",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -82,33 +82,28 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 ```
 
 **Guidance after selection:**
-Input:
-```
-Please check the GCP (Google Cloud Platform) authentication status.
 
-Items to check:
-1. Whether gcloud CLI is installed
-2. Current authenticated account
-3. Current project ID
-4. Application Default Credentials (ADC) status
+Activate your virtual environment and run these commands.
 
-If there are any issues, please provide solutions.
+```bash
+python -m pip install marimo pandas openpyxl
+marimo --version
+python -c "import pandas, openpyxl; print(pandas.__version__, openpyxl.__version__)"
+mkdir -p output/module8
 ```
 
-**Expected result:** The authentication status is displayed, and setup steps are provided as needed.
+**Expected result:** The three libraries are installed and their versions are displayed.
 
 ---
 
-## 🚀 Step 2: Run Authentication (If Not Configured)
-
-If authentication is not configured, set it up with the following prompt:
+## 🚀 Step 2: Create Fictional Customer Data
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 2: Run Authentication (If Not Configured)",
+  "title": "🚀 Step 2: Create Fictional Customer Data",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -122,32 +117,42 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 ```
 
 **Guidance after selection:**
-Input:
+
+Create `output/module8/customers.csv` with the following content. It includes one missing value and one duplicate on purpose.
+
+```csv
+customer_id,region,signup_date,orders,total_amount
+C001,North,2026-01-15,3,12800
+C002,South,2026-01-22,1,4500
+C003,North,2026-02-03,5,31200
+C004,East,2026-02-18,2,
+C005,South,2026-03-05,4,22400
+C006,East,2026-03-21,1,3900
+C007,North,2026-04-02,6,45600
+C008,South,2026-04-19,2,9800
+C008,South,2026-04-19,2,9800
 ```
-Please configure authentication to access BigQuery.
 
-Authentication to run:
-1. gcloud auth login (main authentication)
-2. gcloud auth application-default login (for Python SDK)
+Then convert it to Excel format too.
 
-Please execute each command and
-confirm whether they succeeded.
+```bash
+python -c "import pandas as pd; pd.read_csv('output/module8/customers.csv').to_excel('output/module8/customers.xlsx', sheet_name='customers', index=False)"
 ```
 
-**Expected result:** The browser opens and authentication with your Google account is completed.
+> **📝 For spreadsheets**: In Google Sheets, save the file as `.xlsx` or `.csv` from "File > Download" and follow the same steps. If you use your own file, pick fictional or public data.
+
+**Expected result:** `customers.csv` and `customers.xlsx` appear in `output/module8/`.
 
 ---
 
-## 🚀 Step 3: BigQuery Connection Test
-
-After authentication is complete, test the BigQuery connection:
+## 🚀 Step 3: Load with pandas and Inspect
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 3: BigQuery Connection Test",
+  "title": "🚀 Step 3: Load with pandas and Inspect",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -161,35 +166,30 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 ```
 
 **Guidance after selection:**
-Input:
-```
-Please run a BigQuery connection test.
 
-Test contents:
-1. Initialize BigQuery Python client
-2. Get current project ID
-3. Execute a simple test query
+Enter this prompt.
 
-Test query:
-SELECT CURRENT_TIMESTAMP() as current_time,
-       @@project_id as project_id,
-       "connection_success" as status
+```text
+Load output/module8/customers.xlsx with pandas.
+Show the following in order.
+1. The first 5 rows
+2. info() (column types and missing values)
+3. describe()
+4. The number of duplicated customer_id values
 ```
 
-**Expected result:** A connection success message and the project ID are displayed.
+**Expected result:** 9 rows are loaded. You find 1 missing `total_amount` and 1 duplicated `customer_id`.
 
 ---
 
-## 🚀 Step 4: Access Public Datasets
-
-Access the Google public dataset (GA4 E-commerce sample):
+## 🚀 Step 4: Bring It into a Marimo Notebook
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 4: Access Public Datasets",
+  "title": "🚀 Step 4: Bring It into a Marimo Notebook",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -203,148 +203,103 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 ```
 
 **Guidance after selection:**
-Input:
+
+Create `output/module8/import_notebook.py` with the following content.
+
+```python
+import marimo
+
+app = marimo.App()
+
+
+@app.cell
+def _():
+    import marimo as mo
+    import pandas as pd
+    return mo, pd
+
+
+@app.cell
+def _(mo, pd):
+    raw = pd.read_excel(mo.notebook_dir() / "customers.xlsx", sheet_name="customers")
+    raw
+    return (raw,)
+
+
+@app.cell
+def _(mo, raw):
+    mo.md(f"Rows: {len(raw)} / Duplicate IDs: {raw['customer_id'].duplicated().sum()} / Missing amounts: {raw['total_amount'].isna().sum()}")
+    return
+
+
+@app.cell
+def _(raw):
+    cleaned = raw.drop_duplicates(subset="customer_id")
+    cleaned
+    return (cleaned,)
+
+
+@app.cell
+def _(cleaned):
+    by_region = cleaned.groupby("region", as_index=False)["total_amount"].sum()
+    by_region
+    return
+
+
+if __name__ == "__main__":
+    app.run()
 ```
-Please verify access to the BigQuery public dataset
-(GA4 E-commerce sample).
 
-Test query:
-SELECT
-    COUNT(*) as event_count,
-    COUNT(DISTINCT user_pseudo_id) as unique_users
-FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210101`
+Then open it in your browser.
 
-Please display the results.
+```bash
+marimo edit output/module8/import_notebook.py
 ```
 
-**Expected result:** Event count and user count from the GA4 sample dataset are displayed.
+```text
+Output: output/module8/import_notebook.py
+```
+
+**Expected result:** You see the loaded table, the table without duplicates, and totals by region.
 
 ---
 
 ## ⚠️ Common Issues and Solutions
 
-Use AskQuestion to select the issue, then follow the guidance.
-
-**AskQuestion configuration:**
-```json
-{
-  "title": "Select the issue",
-  "questions": [{
-    "id": "trouble",
-    "prompt": "Select the issue that applies",
-    "options": [
-      {"id": "trouble_1", "label": "gcloud: command not found"},
-      {"id": "trouble_2", "label": "File xxx was not found"},
-      {"id": "trouble_3", "label": "403 Forbidden / Permission denied"},
-      {"id": "trouble_4", "label": "Reauthentication needed"}
-    ]
-  }]
-}
-```
-
-
-### Issue 1: "gcloud: command not found"
-**Cause:** gcloud CLI is not installed
+### Issue 1: ModuleNotFoundError appears
+**Cause:** The command runs outside the virtual environment
 **Solution prompt:**
-```
-Please show me how to install gcloud CLI (Google Cloud SDK).
-Please provide the steps for macOS.
+```text
+Activate the virtual environment, then run python -m pip install marimo pandas openpyxl.
 ```
 
-### Issue 2: "File xxx was not found"
-**Cause:** The GOOGLE_APPLICATION_CREDENTIALS environment variable points to an invalid path
+### Issue 2: File not found
+**Cause:** The notebook and the data are in different folders
 **Solution prompt:**
-```
-Please check the GOOGLE_APPLICATION_CREDENTIALS environment variable.
-If an invalid value is set, please show me how to clear it.
+```text
+List the contents of output/module8/ and check that import_notebook.py and customers.xlsx are in the same folder.
 ```
 
-### Issue 3: "403 Forbidden / Permission denied"
-**Cause:** No BigQuery permissions
+### Issue 3: A variable redefinition error appears
+**Cause:** Marimo defines each variable in exactly one cell
 **Solution prompt:**
-```
-Please tell me the IAM permissions required to access BigQuery.
-Also, please show me how to check the permissions set on the current account.
-```
-
-### Issue 4: "Reauthentication needed"
-**Cause:** Authentication token expired
-**Solution prompt:**
-```
-The BigQuery authentication token has expired.
-Please re-authenticate.
-```
-
-### Resetting ADC Authentication
-If `GOOGLE_APPLICATION_CREDENTIALS` points to an old path:
-```bash
-unset GOOGLE_APPLICATION_CREDENTIALS
-gcloud auth application-default login
+```text
+Check the variable name in the error and rename it in one of the cells.
 ```
 
 ---
 
 ## ✅ Checkpoint
-- [ ] gcloud CLI is installed
-- [ ] Authentication completed with gcloud auth login
-- [ ] ADC configured with gcloud auth application-default login
-- [ ] BigQuery client initialized
-- [ ] Test query executed successfully
-- [ ] Accessed public dataset (GA4 Sample)
-
----
-
-## 📚 Supplementary: Multi-Project Environment
-
-When managing multiple GCP projects:
-
-```
-Please show me how to create gcloud configuration profiles
-for managing multiple GCP projects.
-
-Example:
-- project-a: development environment
-- project-b: production environment
-
-Please also show me how to switch between profiles.
-```
-
-
----
-
-## 📋 Deliverable Preview
-
-The deliverables for this lesson are terminal outputs.
-
-### Expected Output Example
-```
-┌─────────────────────────────────────┐
-│  Command execution result               │
-│  Status: ✅ Success                      │
-│  Records processed: N                    │
-└─────────────────────────────────────┘
-```
-
-> 💡 To save output to a file, add ` > output/result.txt` at the end of the command
-
----
-
-## ✅ Completion Check
-Paste the following into chat to verify completion:
-
-```
-# Completion check: Please verify that the expected output files have been generated in the output/ folder.
-```
-
-**Expected result:** A pass/fail judgment and any missing items are displayed.
+- [ ] Installed the libraries
+- [ ] Created both the CSV and Excel files
+- [ ] Found the missing value and the duplicate
+- [ ] Opened the Marimo notebook and displayed the tables
 
 ---
 
 ## ➡️ Next Steps
 
-This section is now complete. Start the next section or open a new window to begin a new section.
-
-Use AskQuestion to choose.
+In Lesson 8-2 you connect to BigQuery. Lesson 8-2 uses a Google Cloud project.
 
 **AskQuestion configuration:**
 ```json

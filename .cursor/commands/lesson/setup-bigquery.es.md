@@ -367,8 +367,8 @@ Ahora puede usar BigQuery para ejecución de SQL, análisis de datos y EDA.
     "id": "next_step",
     "prompt": "¡La configuración de autenticación BigQuery / GCP está completa! ¿Qué desea hacer ahora?",
     "options": [
-      {"id": "try_bigquery", "label": "Aprender conexión y configuración de autenticación de BigQuery (/start-8-1)"},
-      {"id": "try_eda", "label": "Probar a ejecutar EDA (/start-8-2)"},
+      {"id": "try_bigquery", "label": "Aprender conexión y configuración de autenticación de BigQuery (/start-8-2)"},
+      {"id": "try_eda", "label": "Probar a ejecutar EDA (/start-8-3)"},
       {"id": "setup_other", "label": "Ir a otra configuración (/start-0-1)"},
       {"id": "finish", "label": "Terminar aquí"}
     ]
@@ -376,8 +376,8 @@ Ahora puede usar BigQuery para ejecución de SQL, análisis de datos y EDA.
 }
 ```
 
-- try_bigquery -> Dirigir a /start-8-1
-- try_eda -> Dirigir a /start-8-2
+- try_bigquery -> Dirigir a /start-8-2
+- try_eda -> Dirigir a /start-8-3
 - setup_other -> Dirigir a /start-0-1
 - finish -> Finalizar
 
@@ -388,4 +388,4 @@ Ahora puede usar BigQuery para ejecución de SQL, análisis de datos y EDA.
 **Lo que la IA ejecuta automáticamente:**
 1. Ejecutar `uv run python tools/setup_progress.py complete setup-bigquery` para actualizar el progreso
 2. El resumen de progreso actualizado se muestra automáticamente
-3. Indicar al usuario el siguiente paso: "A continuación, aprenda la conexión y configuración de autenticación de BigQuery con `/start-8-1`"
+3. Indicar al usuario el siguiente paso: "A continuación, aprenda la conexión y configuración de autenticación de BigQuery con `/start-8-2`"

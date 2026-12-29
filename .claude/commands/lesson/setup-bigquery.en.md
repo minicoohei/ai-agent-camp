@@ -366,8 +366,8 @@ You can now use BigQuery for SQL execution, data analysis, and EDA.
     "id": "next_step",
     "prompt": "BigQuery / GCP authentication setup is complete! What would you like to do next?",
     "options": [
-      {"id": "try_bigquery", "label": "Learn BigQuery connection and auth setup (/start-8-1)"},
-      {"id": "try_eda", "label": "Try running EDA (/start-8-2)"},
+      {"id": "try_bigquery", "label": "Learn BigQuery connection and auth setup (/start-8-2)"},
+      {"id": "try_eda", "label": "Try running EDA (/start-8-3)"},
       {"id": "setup_other", "label": "Proceed to another setup (/start-0-1)"},
       {"id": "finish", "label": "Finish here"}
     ]
@@ -375,8 +375,8 @@ You can now use BigQuery for SQL execution, data analysis, and EDA.
 }
 ```
 
-- try_bigquery -> Guide to /start-8-1
-- try_eda -> Guide to /start-8-2
+- try_bigquery -> Guide to /start-8-2
+- try_eda -> Guide to /start-8-3
 - setup_other -> Guide to /start-0-1
 - finish -> End
 
@@ -387,4 +387,4 @@ You can now use BigQuery for SQL execution, data analysis, and EDA.
 **What the AI auto-runs:**
 1. Run `uv run python tools/setup_progress.py complete setup-bigquery` to update progress
 2. The updated progress summary is displayed automatically
-3. Guide the user to the next step: "Next, learn BigQuery connection and auth setup with `/start-8-1`"
+3. Guide the user to the next step: "Next, learn BigQuery connection and auth setup with `/start-8-2`"
