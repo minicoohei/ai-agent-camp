@@ -1,32 +1,32 @@
 ---
 description: "Lesson command"
 chapter: "courses/aiagent/lesson03-core/module08-data-analysis"
-prerequisites: ["start-8-1", "start-8-2"]
-duration: "~40 min"
+prerequisites: ["start-8-2"]
+duration: "~30 min"
 level: "intermediate"
-tags: ["data", "marimo", "dashboard", "visualization"]
+tags: ["data", "bigquery", "eda", "analysis"]
 nonInteractiveMode: deferred
 ---
-# 🎓 Lesson 8-3: Analisis interactivo con Marimo Notebooks
+# 🎓 Lesson 8-3: Ejecucion de EDA (Analisis exploratorio de datos)
 
 ## 📍 Lo que hara en esta sesion
 
-**Lesson 8-3: Dashboard interactivo con Marimo** !
+**Lesson 8-3: EDA con BigQuery** !
 
 | Elemento | Contenido |
 |------|------|
-| Objetivo | Construir un dashboard reactivo para datos de BigQuery con Marimo |
-| Duracion | ~40 min |
-| Habilidades utilizadas | data-analyst, Marimo |
-| Requisitos previos | Lesson 8-1 y 8-2 completadas, BigQuery conectado |
+| Objetivo | Realizar EDA en datos de muestra de GA4 para comprender estadisticas basicas, valores faltantes y distribuciones |
+| Duracion | ~30 min |
+| Habilidades utilizadas | data-analyst, BigQuery |
+| Requisitos previos | Lesson 8-2 completada, BigQuery conectado |
 | Pagina del curso | [Module 8: Analisis de datos](https://ai-agent.camp/es/course/module-8) como referencia paralela |
 
 **Flujo de la sesion:**
-1. Configurar el entorno de Marimo
-2. Cargar y visualizar datos de BigQuery
-3. Actualizaciones dinamicas de filtros y graficos
+1. Comprender la vision general del conjunto de datos
+2. Verificar estadisticas basicas y valores faltantes
+3. Visualizar distribuciones
 
-Al final de esta sesion, podra crear cuadernos de analisis interactivos.
+Al final de esta sesion, podra explorar datos de BigQuery.
 
 > **💡 Consejo**: Si la respuesta de la IA se detiene a mitad de camino, escriba "por favor continue" o "siga adelante" para reanudar. Este es un comportamiento de Cursor, no un mal funcionamiento.
 
@@ -60,14 +60,14 @@ Primero verifiquemos que todo este listo.
 
 ---
 
-## 🚀 Step 1: Install and Launch Marimo
+## 🚀 Step 1: Verify Table Schema
 
 Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Configuracion de AskQuestion:**
 ```json
 {
-  "title": "🚀 Step 1: Install and Launch Marimo",
+  "title": "🚀 Step 1: Verify Table Schema",
   "questions": [{
     "id": "step_action",
     "prompt": "Que desea hacer con este paso?",
@@ -82,30 +82,34 @@ Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Indicaciones tras la seleccion:**
 Entrada:
+```text
+Por favor, verifique la estructura de la tabla GA4 en el conjunto de datos público de BigQuery.
+
+Tabla: bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210101
+
+Información a mostrar:
+- Número de filas en la tabla
+- Número de columnas
+- Nombre, tipo de dato y descripción de cada columna
+
+Explique en detalle las columnas principales (event_timestamp, event_name, user_pseudo_id,
+geo.country, device.browser, ecommerce).
 ```
-Por favor, configure el entorno de Marimo.
 
-1. Verifique si Marimo está instalado
-2. También verifique los paquetes necesarios (altair, pandas)
-3. Instale si no están instalados
-
-Después de la instalación, muestre la versión para verificar el funcionamiento.
-```
-
-**Resultado esperado:** Marimo y los paquetes relacionados se instalan y se muestra la version.
+**Resultado esperado:** La informacion del esquema de la tabla se organiza y muestra.
 
 ---
 
-## 🚀 Step 2: Create a New Marimo Notebook
+## 🚀 Step 2: Calculate Basic Statistics
 
-Cree un notebook para el analisis de GA4:
+Calcule las estadisticas basicas de los datos:
 
 Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Configuracion de AskQuestion:**
 ```json
 {
-  "title": "🚀 Step 2: Create a New Marimo Notebook",
+  "title": "🚀 Step 2: Calculate Basic Statistics",
   "questions": [{
     "id": "step_action",
     "prompt": "Que desea hacer con este paso?",
@@ -120,33 +124,35 @@ Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Indicaciones tras la seleccion:**
 Entrada:
+```text
+Por favor, calcule las estadísticas básicas de los datos de muestra de GA4.
+
+Período: 2021-01-01 a 2021-01-03
+
+Estadísticas a calcular:
+- Número total de eventos
+- Número de usuarios únicos
+- Número de sesiones
+- Eventos más comunes
+- Marcas de tiempo del primer y último evento
+
+Por favor, muestre los resultados de forma clara.
 ```
-Por favor, cree un cuaderno Marimo para análisis de datos GA4.
 
-Archivo: ~/ai-agent-camp/notebooks/ga4_analysis_dashboard.py
-
-Contenido de las celdas iniciales:
-1. Importar bibliotecas (marimo, pandas, altair, bigquery)
-2. Inicializar cliente BigQuery
-3. Título y descripción del dashboard
-
-También muestre cómo iniciar Marimo y abrirlo en el navegador.
-```
-
-**Resultado esperado:** Se crea el archivo del cuaderno y se proporciona el comando de inicio.
+**Resultado esperado:** Las estadisticas basicas se muestran en formato de tabla.
 
 ---
 
-## 🚀 Step 3: Add Interactive UI Components
+## 🚀 Step 3: Check Missing Values
 
-Agregue componentes de UI para filtrado:
+Verifique los valores faltantes para comprobar la calidad de los datos:
 
 Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Configuracion de AskQuestion:**
 ```json
 {
-  "title": "🚀 Step 3: Add Interactive UI Components",
+  "title": "🚀 Step 3: Check Missing Values",
   "questions": [{
     "id": "step_action",
     "prompt": "Que desea hacer con este paso?",
@@ -161,31 +167,36 @@ Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Indicaciones tras la seleccion:**
 Entrada:
+```text
+Por favor, verifique los valores faltantes en los datos de GA4.
+
+Fecha objetivo: 2021-01-01
+
+Columnas a verificar:
+- user_pseudo_id
+- event_name
+- geo.country
+- device.browser
+- ecommerce.purchase_revenue
+
+Calcule el número y la tasa de valores faltantes por columna,
+y proporcione observaciones sobre la calidad de los datos.
 ```
-Por favor, agregue filtros interactivos al cuaderno Marimo.
 
-Componentes de interfaz a agregar:
-1. Selección de rango de fechas (cuadros de texto de fecha de inicio y fin)
-2. Menú desplegable de tipo de evento (ALL, view_item, add_to_cart, purchase)
-3. Control deslizante de cantidad a mostrar (5-50 elementos)
-
-Genere el código para cada componente.
-```
-
-**Resultado esperado:** Se genera codigo Marimo para cada componente de interfaz.
+**Resultado esperado:** Se muestra la tasa de valores faltantes por columna y las consideraciones de calidad de datos.
 
 ---
 
-## 🚀 Step 4: Reactive Data Fetching
+## 🚀 Step 4: Check Categorical Data Distribution
 
-Cree celdas que obtengan datos segun los valores de los componentes de UI:
+Verifique la distribucion de eventos y regiones:
 
 Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Configuracion de AskQuestion:**
 ```json
 {
-  "title": "🚀 Step 4: Reactive Data Fetching",
+  "title": "🚀 Step 4: Check Categorical Data Distribution",
   "questions": [{
     "id": "step_action",
     "prompt": "Que desea hacer con este paso?",
@@ -200,33 +211,35 @@ Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Indicaciones tras la seleccion:**
 Entrada:
+```text
+Por favor, analice la distribución de variables categóricas en los datos de GA4.
+
+1. Distribución de tipos de evento (TOP 15)
+   - Nombre del evento, cantidad, usuarios únicos, porcentaje
+
+2. Distribución de usuarios por país (TOP 10)
+   - Nombre del país, cantidad de eventos, usuarios únicos, ingreso promedio
+
+3. Uso por tipo de navegador (TOP 10)
+   - Nombre del navegador, cantidad de eventos, porcentaje
+
+Muestre cada resultado de análisis en formato de tabla.
 ```
-Por favor, cree una celda que use la función de caché de Marimo
-para obtener datos GA4 del rango de fechas seleccionado.
 
-Requisitos:
-- Habilitar caché con el decorador @mo.cache
-- Recibir rango de fechas (date_start, date_end) como parámetros
-- Obtener cantidad de eventos diarios y usuarios únicos
-- Devolver resultados como DataFrame
-
-Genere el código.
-```
-
-**Resultado esperado:** Se genera una funcion de recuperacion de datos con cache.
+**Resultado esperado:** La distribucion de cada categoria se muestra en una tabla organizada.
 
 ---
 
-## 🚀 Step 5: Create Charts with Altair
+## 🚀 Step 5: Time Series Analysis
 
-Agregue graficos para visualizar datos:
+Analice las tendencias diarias y por hora:
 
 Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Configuracion de AskQuestion:**
 ```json
 {
-  "title": "🚀 Step 5: Create Charts with Altair",
+  "title": "🚀 Step 5: Time Series Analysis",
   "questions": [{
     "id": "step_action",
     "prompt": "Que desea hacer con este paso?",
@@ -241,23 +254,22 @@ Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Indicaciones tras la seleccion:**
 Entrada:
+```text
+Por favor, realice un análisis de series temporales de los datos de GA4.
+
+Período: 2021-01-01 a 2021-01-10
+
+Contenido del análisis:
+1. Agregación diaria
+   - Fecha, total de eventos, usuarios únicos, sesiones, ingresos
+
+2. Tendencias por franja horaria
+   - Cantidad de eventos y usuarios por franja horaria (0-23h)
+
+Muestre los resultados y proporcione observaciones sobre las tendencias.
 ```
-Por favor, genere celdas Marimo que creen los siguientes gráficos con Altair.
 
-1. Gráfico de líneas de eventos diarios
-   - Eje X: Fecha
-   - Eje Y: Cantidad de eventos
-   - Tooltip: Fecha, cantidad de eventos, cantidad de usuarios
-
-2. Gráfico de barras por tipo de evento
-   - Eje X: Cantidad de eventos
-   - Eje Y: Nombre del evento (descendente)
-   - Color: Gradiente según el porcentaje
-
-Envuelva cada gráfico con mo.ui.altair_chart().
-```
-
-**Resultado esperado:** Se genera codigo de grafico Altair interactivo.
+**Resultado esperado:** Se muestran los datos de series temporales y el analisis de tendencias.
 
 ---
 
@@ -273,83 +285,90 @@ Utilice AskQuestion para seleccionar el problema y luego siga las indicaciones.
     "id": "trouble",
     "prompt": "Seleccione el problema que corresponda",
     "options": [
-      {"id": "trouble_1", "label": "Marimo won't start"},
-      {"id": "trouble_2", "label": "Cells not updating (reactivity issue)"},
-      {"id": "trouble_3", "label": "BigQuery query is slow"},
-      {"id": "trouble_4", "label": "Charts not displaying"}
+      {"id": "trouble_1", "label": "Query times out"},
+      {"id": "trouble_2", "label": "Quota exceeded error"},
+      {"id": "trouble_3", "label": "Don't know how to handle NULL"},
+      {"id": "trouble_4", "label": "Cannot access nested columns"}
     ]
   }]
 }
 ```
 
 
-### Problema 1: "Marimo no se inicia"
-**Causa:** La instalacion esta incompleta
+### Problema 1: "La consulta agota el tiempo de espera"
+**Causa:** El volumen de datos es demasiado grande
 **Prompt de solucion:**
-```
-Por favor, reinstale Marimo.
-uv add --upgrade marimo
-
-Después de la instalación, verifique con marimo --version.
-```
-
-### Problema 2: "Las celdas no se actualizan (problema de reactividad)"
-**Causa:** Nombres de variables duplicados
-**Prompt de solucion:**
-```
-Explique las reglas de nomenclatura de variables de Marimo.
-Describa cómo usar diferentes sufijos por celda
-(_fetch, _prep, _dyn, etc.).
+```text
+Por favor, mejore el rendimiento de la consulta.
+Considere los siguientes métodos:
+- Reducir el rango de fechas
+- Agregar una cláusula LIMIT
+- Usar muestreo
 ```
 
-### Problema 3: "La consulta de BigQuery es lenta"
-**Causa:** El cache no esta funcionando
+### Problema 2: "Error de cuota excedida"
+**Causa:** Se ha excedido la cuota de BigQuery
 **Prompt de solucion:**
-```
-Muestre el uso correcto del decorador @mo.cache de Marimo.
-También muestre cómo limpiar la caché.
+```text
+Se produjo un error de cuota de BigQuery.
+Muestre cómo reducir los costos de consulta.
+También muestre cómo verificar el uso actual de la cuota.
 ```
 
-### Problema 4: "Los graficos no se muestran"
-**Causa:** Error de codificacion de Altair
+### Problema 3: "No se como manejar los NULL"
+**Causa:** El metodo de agregacion de valores NULL es desconocido
 **Prompt de solucion:**
+```text
+Muestre cómo manejar valores NULL en BigQuery.
+- Contar NULLs con COUNTIF
+- Reemplazar NULLs con COALESCE
+- Convertir a NULL con NULLIF
 ```
-Diagnostique el error donde los gráficos de Altair no se muestran.
-Verifique si los tipos del DataFrame y la codificación del gráfico
-son consistentes.
+
+### Problema 4: "No se puede acceder a columnas anidadas"
+**Causa:** Desconoce la sintaxis de tipos STRUCT y ARRAY
+**Prompt de solucion:**
+```text
+Muestre cómo acceder a columnas anidadas (tipo STRUCT)
+en BigQuery.
+Ejemplo: geo.country, device.browser, ecommerce.purchase_revenue
 ```
 
 ---
 
 ## ✅ Punto de control
-- [ ] Marimo launched successfully
-- [ ] BigQuery client initialized
-- [ ] Date input field works
-- [ ] Dropdown filter works
-- [ ] Slider works
-- [ ] Cache function (@mo.cache) works
-- [ ] Altair charts update dynamically
-- [ ] Verified that multiple cells update in coordination
+- [ ] Verified table schema
+- [ ] Calculated basic statistics
+- [ ] Checked missing values
+- [ ] Checked categorical data distribution
+- [ ] Analyzed time series data
+- [ ] Understood e-commerce data characteristics
 
 ---
 
-## 📚 Important Marimo Features
+## 📚 Common EDA Patterns
 
-### Variable Naming Rules
-| Purpose | Suffix | Example |
-|------|------|----|
-| Data fetch | `_fetch` | `df_daily_fetch` |
-| Preprocessing | `_prep` | `df_events_prep` |
-| Dynamic filter | `_dyn` | `chart_events_dyn` |
-| Statistical calc | `_calc` | `total_events_calc` |
+### Check Distribution
+```sql
+SELECT column_name, COUNT(*) as count
+FROM table
+GROUP BY column_name
+ORDER BY count DESC
+```
 
-### Commonly Used UI Components
-```python
-mo.ui.text(...)       # Entrada de texto
-mo.ui.dropdown(...)   # Menú desplegable
-mo.ui.slider(...)     # Control deslizante
-mo.ui.table(...)      # Visualización de tabla
-mo.ui.altair_chart()  # Visualización de gráfico
+### Time Series Trends
+```sql
+SELECT DATE(timestamp) as date, COUNT(*) as count
+FROM table
+GROUP BY date
+ORDER BY date
+```
+
+### Preparation for Correlation Analysis
+```sql
+SELECT column_a, column_b, COUNT(*) as count
+FROM table
+GROUP BY column_a, column_b
 ```
 
 
@@ -360,7 +379,7 @@ mo.ui.altair_chart()  # Visualización de gráfico
 Los entregables de esta leccion son salidas de terminal.
 
 ### Ejemplo de salida esperada
-```
+```text
 ┌─────────────────────────────────────┐
 │  Resultado de la ejecución               │
 │  Estado: ✅ Éxito                        │
@@ -375,7 +394,7 @@ Los entregables de esta leccion son salidas de terminal.
 ## ✅ Verificacion de finalizacion
 Pegue lo siguiente en el chat para verificar la finalizacion:
 
-```
+```text
 # Verificación de finalización: Verifique que los archivos de salida esperados se hayan generado en la carpeta output/.
 ```
 

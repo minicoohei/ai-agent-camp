@@ -291,28 +291,34 @@
 
 # === Module 8: Data Analysis ===
 - lessonId: start-8-1
-  title: "BigQuery接続と認証設定"
+  title: "Excel/スプレッドシートからMarimoへ取り込み"
   chapterRef: "courses/aiagent/lesson03-core/module08-data-analysis"
   module: 8
   lesson: 1
 
 - lessonId: start-8-2
-  title: "EDA（探索的データ分析）の実行"
+  title: "BigQuery接続と認証設定"
   chapterRef: "courses/aiagent/lesson03-core/module08-data-analysis"
   module: 8
   lesson: 2
 
 - lessonId: start-8-3
-  title: "Marimoノートブックで対話型分析"
+  title: "EDA（探索的データ分析）の実行"
   chapterRef: "courses/aiagent/lesson03-core/module08-data-analysis"
   module: 8
   lesson: 3
 
 - lessonId: start-8-4
-  title: "データ可視化とダッシュボード作成"
+  title: "Marimoノートブックで対話型分析"
   chapterRef: "courses/aiagent/lesson03-core/module08-data-analysis"
   module: 8
   lesson: 4
+
+- lessonId: start-8-5
+  title: "データ可視化とダッシュボード作成"
+  chapterRef: "courses/aiagent/lesson03-core/module08-data-analysis"
+  module: 8
+  lesson: 5
 
 # === Module 9: Slack ===
 - lessonId: start-9-1

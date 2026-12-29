@@ -366,8 +366,8 @@ BigQuery の接続テストが成功しました！
     "id": "next_step",
     "prompt": "BigQuery / GCP 認証のセットアップが完了しました！次はどうしますか？",
     "options": [
-      {"id": "try_bigquery", "label": "BigQuery接続と認証設定を学ぶ（/start-8-1）"},
-      {"id": "try_eda", "label": "EDAを実行してみる（/start-8-2）"},
+      {"id": "try_bigquery", "label": "BigQuery接続と認証設定を学ぶ（/start-8-2）"},
+      {"id": "try_eda", "label": "EDAを実行してみる（/start-8-3）"},
       {"id": "setup_other", "label": "他のセットアップに進む（/start-0-1）"},
       {"id": "finish", "label": "ここで終了する"}
     ]
@@ -375,8 +375,8 @@ BigQuery の接続テストが成功しました！
 }
 ```
 
-- try_bigquery -> /start-8-1 を案内
-- try_eda -> /start-8-2 を案内
+- try_bigquery -> /start-8-2 を案内
+- try_eda -> /start-8-3 を案内
 - setup_other -> /start-0-1 を案内
 - finish -> 終了
 
@@ -387,4 +387,4 @@ BigQuery の接続テストが成功しました！
 **AIが自動実行する内容:**
 1. `uv run python tools/setup_progress.py complete setup-bigquery` を実行して進捗を更新
 2. 更新後の進捗サマリーが自動表示される
-3. ユーザーに次のステップを案内: 「次は `/start-8-1` でBigQuery接続と認証設定を学びましょう」
+3. ユーザーに次のステップを案内: 「次は `/start-8-2` でBigQuery接続と認証設定を学びましょう」

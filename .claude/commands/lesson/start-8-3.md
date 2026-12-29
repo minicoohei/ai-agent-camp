@@ -1,32 +1,32 @@
 ---
 description: "Lesson command"
 chapter: "courses/aiagent/lesson03-core/module08-data-analysis"
-prerequisites: ["start-8-1", "start-8-2"]
-duration: "約40分"
+prerequisites: ["start-8-2"]
+duration: "約30分"
 level: "intermediate"
-tags: ["data", "marimo", "dashboard", "visualization"]
-nonInteractiveMode: incompatible
+tags: ["data", "bigquery", "eda", "analysis"]
+nonInteractiveMode: deferred
 ---
-# 🎓 Lesson 8-3: Marimoノートブックで対話型分析
+# 🎓 Lesson 8-3: EDA（探索的データ分析）の実行
 
 ## 📍 このセッションでやること
 
-**Lesson 8-3: Marimoで対話型ダッシュボード** へようこそ！
+**Lesson 8-3: BigQueryでEDA** へようこそ！
 
 | 項目 | 内容 |
 |------|------|
-| ゴール | MarimoでBigQueryデータのリアクティブなダッシュボードを構築する |
-| 所要時間 | 約40分 |
-| 使うスキル | data-analyst, Marimo |
-| 前提条件 | Lesson 8-1・Lesson 8-2 完了、BigQuery接続済み |
+| ゴール | GA4サンプルデータで探索的データ分析（EDA）を行い、基本統計・欠損値・分布を把握する |
+| 所要時間 | 約30分 |
+| 使うスキル | data-analyst, BigQuery |
+| 前提条件 | Lesson 8-2 完了、BigQuery接続済み |
 | 教材ページ | [Module 8: データ分析](https://ai-agent.camp/ja/course/module-8) を並行参照 |
 
 **このセッションの流れ:**
-1. Marimo環境のセットアップ
-2. BigQueryデータの読み込みと可視化
-3. フィルタ・グラフの動的更新
+1. データセットの概要把握
+2. 基本統計量・欠損値の確認
+3. 分布の可視化
 
-セッション終了時には、対話型の分析ノートが作成できるようになっています。
+セッション終了時には、BigQueryデータの探索ができるようになっています。
 
 > **💡 ヒント**: AIの応答が途中で止まった場合は「続きを表示して」「止まってるよ」と入力すると再開します。これはCursorの仕様で、故障ではありません。
 
@@ -60,14 +60,14 @@ nonInteractiveMode: incompatible
 
 ---
 
-## 🚀 Step 1: Marimoのインストールと起動
+## 🚀 Step 1: テーブルスキーマの確認
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 1: Marimoのインストールと起動",
+  "title": "🚀 Step 1: テーブルスキーマの確認",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -82,30 +82,34 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
+```text
+BigQuery公開データセットのGA4テーブル構造を確認してください。
+
+テーブル: bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210101
+
+表示する情報:
+- テーブルの行数
+- カラム数
+- 各カラムの名前、データ型、説明
+
+主要なカラム（event_timestamp, event_name, user_pseudo_id,
+geo.country, device.browser, ecommerce）について詳しく説明してください。
 ```
-Marimoの環境をセットアップしてください。
 
-1. Marimoがインストールされているか確認
-2. 必要なパッケージ（altair, pandas）も確認
-3. インストールされていなければインストール
-
-インストール後、動作確認のためにバージョンを表示してください。
-```
-
-**期待される結果**: Marimoと関連パッケージがインストールされ、バージョンが表示されます。
+**期待される結果**: テーブルのスキーマ情報が整理されて表示されます。
 
 ---
 
-## 🚀 Step 2: 新しいMarimoノートブックの作成
+## 🚀 Step 2: 基本統計量の計算
 
-GA4分析用のノートブックを作成します：
+データの基本統計量を算出します：
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 2: 新しいMarimoノートブックの作成",
+  "title": "🚀 Step 2: 基本統計量の計算",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -120,33 +124,35 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
+```text
+GA4サンプルデータの基本統計量を計算してください。
+
+期間: 2021-01-01 から 2021-01-03
+
+計算する統計:
+- 総イベント数
+- ユニークユーザー数
+- セッション数
+- 最も一般的なイベント
+- 最初と最後のイベント時刻
+
+結果をわかりやすく表示してください。
 ```
-GA4データ分析用のMarimoノートブックを作成してください。
 
-ファイル: ~/ai-agent-camp/notebooks/ga4_analysis_dashboard.py
-
-初期セルの内容:
-1. ライブラリのインポート（marimo, pandas, altair, bigquery）
-2. BigQueryクライアントの初期化
-3. タイトルとダッシュボードの説明
-
-Marimoを起動してブラウザで開く手順も教えてください。
-```
-
-**期待される結果**: ノートブックファイルが作成され、起動コマンドが案内されます。
+**期待される結果**: 基本統計量がテーブル形式で表示されます。
 
 ---
 
-## 🚀 Step 3: インタラクティブなUIコンポーネントの追加
+## 🚀 Step 3: 欠損値の確認
 
-フィルタ用のUIコンポーネントを追加します：
+データ品質をチェックするために欠損値を確認します：
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 3: インタラクティブなUIコンポーネントの追加",
+  "title": "🚀 Step 3: 欠損値の確認",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -161,31 +167,36 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
+```text
+GA4データの欠損値を確認してください。
+
+対象日: 2021-01-01
+
+確認するカラム:
+- user_pseudo_id
+- event_name
+- geo.country
+- device.browser
+- ecommerce.purchase_revenue
+
+各カラムの欠損数と欠損率を計算し、
+データ品質について考察してください。
 ```
-Marimoノートブックにインタラクティブなフィルタを追加してください。
 
-追加するUIコンポーネント:
-1. 日付範囲選択（開始日、終了日のテキストボックス）
-2. イベント種別ドロップダウン（ALL, view_item, add_to_cart, purchase）
-3. 表示件数スライダー（5〜50件）
-
-各コンポーネントのコードを生成してください。
-```
-
-**期待される結果**: 各UIコンポーネントのMarimoコードが生成されます。
+**期待される結果**: 各カラムの欠損率と、データ品質に関する考察が表示されます。
 
 ---
 
-## 🚀 Step 4: リアクティブなデータ取得
+## 🚀 Step 4: カテゴリカルデータの分布確認
 
-UIコンポーネントの値に応じてデータを取得するセルを作成します：
+イベントや地域の分布を確認します：
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 4: リアクティブなデータ取得",
+  "title": "🚀 Step 4: カテゴリカルデータの分布確認",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -200,33 +211,35 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
+```text
+GA4データのカテゴリカル変数の分布を分析してください。
+
+1. イベント種別の分布（TOP 15）
+   - イベント名、件数、ユニークユーザー数、割合
+
+2. 国別ユーザー分布（TOP 10）
+   - 国名、イベント数、ユニークユーザー数、平均売上
+
+3. ブラウザ種別の使用状況（TOP 10）
+   - ブラウザ名、イベント数、割合
+
+各分析結果をテーブル形式で表示してください。
 ```
-Marimoのキャッシュ機能を使って、
-選択した日付範囲のGA4データを取得するセルを作成してください。
 
-要件:
-- @mo.cache デコレータでキャッシュを有効化
-- 日付範囲（date_start, date_end）をパラメータとして受け取る
-- 日別のイベント数、ユニークユーザー数を取得
-- 結果をDataFrameで返す
-
-コードを生成してください。
-```
-
-**期待される結果**: キャッシュ付きのデータ取得関数が生成されます。
+**期待される結果**: 各カテゴリの分布が整理されたテーブルで表示されます。
 
 ---
 
-## 🚀 Step 5: Altairでグラフを作成
+## 🚀 Step 5: 時系列分析
 
-データを可視化するグラフを追加します：
+日別・時間別のトレンドを分析します：
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 5: Altairでグラフを作成",
+  "title": "🚀 Step 5: 時系列分析",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -241,23 +254,22 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
+```text
+GA4データの時系列分析を行ってください。
+
+期間: 2021-01-01 から 2021-01-10
+
+分析内容:
+1. 日別集計
+   - 日付、総イベント数、ユニークユーザー数、セッション数、売上
+
+2. 時間帯別の傾向
+   - 時間帯（0-23時）ごとのイベント数とユーザー数
+
+結果を表示し、トレンドについて考察してください。
 ```
-Altairを使って以下のグラフを作成するMarimoセルを生成してください。
 
-1. 日別イベント数の折れ線グラフ
-   - X軸: 日付
-   - Y軸: イベント数
-   - ツールチップ: 日付、イベント数、ユーザー数
-
-2. イベント種別の棒グラフ
-   - X軸: イベント数
-   - Y軸: イベント名（降順）
-   - 色: 割合に応じたグラデーション
-
-各グラフをmo.ui.altair_chart()でラップしてください。
-```
-
-**期待される結果**: インタラクティブなAltairグラフのコードが生成されます。
+**期待される結果**: 時系列データと傾向の考察が表示されます。
 
 ---
 
@@ -273,83 +285,90 @@ AskUserQuestion（AskQuestion）でトラブル内容を選んでもらい、押
     "id": "trouble",
     "prompt": "当てはまる内容を1つ選んでください",
     "options": [
-      {"id": "trouble_1", "label": "Marimoが起動しない"},
-      {"id": "trouble_2", "label": "セルが更新されない（リアクティビティの問題）"},
-      {"id": "trouble_3", "label": "BigQueryクエリが遅い"},
-      {"id": "trouble_4", "label": "グラフが表示されない"}
+      {"id": "trouble_1", "label": "クエリがタイムアウトする"},
+      {"id": "trouble_2", "label": "Quota exceeded エラー"},
+      {"id": "trouble_3", "label": "NULLの扱い方がわからない"},
+      {"id": "trouble_4", "label": "ネストされたカラムにアクセスできない"}
     ]
   }]
 }
 ```
 
 
-### トラブル1: 「Marimoが起動しない」
-**原因**: インストールが不完全
+### トラブル1: 「クエリがタイムアウトする」
+**原因**: データ量が大きすぎる
 **解決プロンプト**:
-```
-Marimoを再インストールしてください。
-uv add --upgrade marimo
-
-インストール後、marimo --version で確認してください。
-```
-
-### トラブル2: 「セルが更新されない（リアクティビティの問題）」
-**原因**: 変数名の重複
-**解決プロンプト**:
-```
-Marimoの変数命名ルールを教えてください。
-セルごとに異なる接尾辞（_fetch, _prep, _dyn など）を
-使う方法を説明してください。
+```text
+クエリのパフォーマンスを改善してください。
+以下の方法を検討:
+- 日付範囲を絞る
+- LIMIT句を追加
+- サンプリングを使用
 ```
 
-### トラブル3: 「BigQueryクエリが遅い」
-**原因**: キャッシュが効いていない
+### トラブル2: 「Quota exceeded エラー」
+**原因**: BigQueryのクォータを超過
 **解決プロンプト**:
-```
-Marimoの@mo.cacheデコレータの正しい使い方を教えてください。
-キャッシュをクリアする方法も教えてください。
+```text
+BigQueryのクォータエラーが発生しました。
+クエリコストを抑える方法を教えてください。
+また、現在のクォータ使用状況を確認する方法も教えてください。
 ```
 
-### トラブル4: 「グラフが表示されない」
-**原因**: Altairのエンコーディングエラー
+### トラブル3: 「NULLの扱い方がわからない」
+**原因**: NULL値の集計方法が不明
 **解決プロンプト**:
+```text
+BigQueryでNULL値を扱う方法を教えてください。
+- COUNTIF でNULLをカウント
+- COALESCE でNULLを置換
+- NULLIF でNULLに変換
 ```
-Altairグラフが表示されないエラーを診断してください。
-データフレームの型とグラフのエンコーディングが
-一致しているか確認してください。
+
+### トラブル4: 「ネストされたカラムにアクセスできない」
+**原因**: STRUCT型やARRAY型の構文がわからない
+**解決プロンプト**:
+```text
+BigQueryのネストされたカラム（STRUCT型）への
+アクセス方法を教えてください。
+例: geo.country, device.browser, ecommerce.purchase_revenue
 ```
 
 ---
 
 ## ✅ チェックポイント
-- [ ] Marimoが起動できた
-- [ ] BigQueryクライアントが初期化できた
-- [ ] 日付入力フィールドが動作した
-- [ ] ドロップダウンフィルタが動作した
-- [ ] スライダーが動作した
-- [ ] キャッシュ機能（@mo.cache）が動作した
-- [ ] Altairグラフが動的に更新された
-- [ ] 複数のセルが連動して更新されることを確認した
+- [ ] テーブルスキーマを確認できた
+- [ ] 基本統計量を算出できた
+- [ ] 欠損値を確認できた
+- [ ] カテゴリカルデータの分布を確認できた
+- [ ] 時系列データを分析できた
+- [ ] eコマースデータの特徴を理解できた
 
 ---
 
-## 📚 Marimoの重要な機能
+## 📚 EDAでよく使うパターン
 
-### 変数命名ルール
-| 目的 | 接尾辞 | 例 |
-|------|------|----|
-| データ取得 | `_fetch` | `df_daily_fetch` |
-| 前処理 | `_prep` | `df_events_prep` |
-| 動的フィルタ | `_dyn` | `chart_events_dyn` |
-| 統計計算 | `_calc` | `total_events_calc` |
+### 分布の確認
+```sql
+SELECT column_name, COUNT(*) as count
+FROM table
+GROUP BY column_name
+ORDER BY count DESC
+```
 
-### よく使うUIコンポーネント
-```python
-mo.ui.text(...)       # テキスト入力
-mo.ui.dropdown(...)   # ドロップダウン
-mo.ui.slider(...)     # スライダー
-mo.ui.table(...)      # テーブル表示
-mo.ui.altair_chart()  # グラフ表示
+### 時系列トレンド
+```sql
+SELECT DATE(timestamp) as date, COUNT(*) as count
+FROM table
+GROUP BY date
+ORDER BY date
+```
+
+### 相関分析の準備
+```sql
+SELECT column_a, column_b, COUNT(*) as count
+FROM table
+GROUP BY column_a, column_b
 ```
 
 
@@ -360,7 +379,7 @@ mo.ui.altair_chart()  # グラフ表示
 このレッスンの成果物はターミナル出力です。
 
 ### 期待される出力例
-```
+```text
 ┌─────────────────────────────────────┐
 │  コマンド実行結果                      │
 │  ステータス: ✅ 成功                   │
@@ -375,7 +394,7 @@ mo.ui.altair_chart()  # グラフ表示
 ## ✅ 完了チェック
 以下をCursorのチャットに貼り付けて、完了状況を確認してください:
 
-```
+```text
 # 完了確認: output/ フォルダに期待される出力ファイルが生成されているか確認してください。
 ```
 

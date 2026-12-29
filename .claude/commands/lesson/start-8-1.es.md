@@ -1,77 +1,77 @@
 ---
 description: "Lesson command"
 chapter: "courses/aiagent/lesson03-core/module08-data-analysis"
-duration: "~25 min"
+duration: "~20 min"
 prerequisites: ["start-0-3"]
-level: "intermediate"
-tags: ["data", "bigquery", "gcp", "authentication"]
-nonInteractiveMode: incompatible
+level: "beginner"
+tags: ["data", "marimo", "excel", "spreadsheet"]
+nonInteractiveMode: deferred
 ---
-# 🎓 Lesson 8-1: Conexion y autenticacion de BigQuery
+# 🎓 Lesson 8-1: Importar datos de Excel y hojas de cálculo a Marimo
 
-## 📍 Lo que hara en esta sesion
+## 📍 Lo que hará en esta sesión
 
-**Lesson 8-1: Conexion y configuracion de autenticacion de BigQuery** !
+Bienvenido a **Lesson 8-1: Importar datos de Excel y hojas de cálculo a Marimo**.
 
 | Elemento | Contenido |
 |------|------|
-| Objetivo | Configurar la autenticacion de GCP, conectar a BigQuery y acceder a conjuntos de datos publicos |
-| Duracion | ~25 min |
-| Habilidades utilizadas | bigquery-auth, gcloud CLI |
-| Requisitos previos | Acceso a un proyecto de Google Cloud, Python 3.8+, gcloud CLI instalado |
-| Pagina del curso | [Module 8: Analisis de datos](https://ai-agent.camp/es/course/module-8) como referencia paralela |
+| Objetivo | Cargar datos de una hoja de cálculo en un notebook de Marimo y revisar su contenido |
+| Duración | ~20 min |
+| Herramientas | pandas, openpyxl, marimo |
+| Requisitos previos | Un entorno virtual de Python que funcione (no se necesita Google Cloud) |
+| Página del curso | [Module 8: Análisis de datos](https://ai-agent.camp/es/course/module-8) como referencia paralela |
 
-**Flujo de la sesion:**
-1. Verificar la autenticacion de GCP
-2. Ejecutar la autenticacion (si no esta configurada)
-3. Prueba de conexion a BigQuery
-4. Acceder a conjuntos de datos publicos
+**Flujo de la sesión:**
+1. Preparar el entorno
+2. Crear datos ficticios de clientes
+3. Cargarlos con pandas y revisarlos
+4. Llevarlos a un notebook de Marimo
 
-Al final de esta sesion, podra ejecutar consultas en BigQuery.
+Al final de esta sesión podrá trabajar con los datos de su hoja de cálculo en Marimo.
 
-> **💡 Consejo**: Si la respuesta de la IA se detiene a mitad de camino, escriba "por favor continue" o "siga adelante" para reanudar. Este es un comportamiento de Cursor, no un mal funcionamiento.
+> **⚠️ Manejo de datos**: Esta lección usa datos ficticios. Deje fuera los datos que identifiquen a personas reales.
+
+> **💡 Consejo**: Si la respuesta de la IA se detiene, escriba "por favor continúe" para reanudarla.
 
 ---
 
-## 🎯 Verificacion de preparacion
+## 🎯 Verificación de preparación
 
-Primero verifiquemos que todo este listo.
+Primero verifiquemos que todo esté listo.
 
-**Configuracion de AskQuestion:**
+**Configuración de AskQuestion:**
 ```json
 {
-  "title": "🎯 Verificacion previa a la sesion",
+  "title": "🎯 Verificación previa a la sesión",
   "questions": [{
     "id": "readiness",
-    "prompt": "Esta listo/a?",
+    "prompt": "¿Está listo/a?",
     "options": [
-      {"id": "ready", "label": "Listo! Comencemos"},
+      {"id": "ready", "label": "¡Listo! Comencemos"},
       {"id": "check_prereq", "label": "Verificar requisitos previos"},
-      {"id": "view_html", "label": "Ver primero la pagina del curso"},
-      {"id": "different_lesson", "label": "Ir a otra leccion"}
+      {"id": "different_lesson", "label": "Ir a otra lección"}
     ]
   }]
 }
 ```
 
 (ready → Ir al Step 1)
-(check_prereq → Ejecutar verificacion de requisitos previos)
-(view_html → Mostrar ruta de la pagina del curso)
-(different_lesson → Mostrar lista de modulos)
+(check_prereq → Ejecutar `python --version` y explicar el resultado)
+(different_lesson → Mostrar lista de módulos)
 
 ---
 
-## 🚀 Step 1: Verify GCP Authentication
+## 🚀 Step 1: Preparar el entorno
 
-Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
+Use AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
-**Configuracion de AskQuestion:**
+**Configuración de AskQuestion:**
 ```json
 {
-  "title": "🚀 Step 1: Verify GCP Authentication",
+  "title": "🚀 Step 1: Preparar el entorno",
   "questions": [{
     "id": "step_action",
-    "prompt": "Que desea hacer con este paso?",
+    "prompt": "¿Qué desea hacer con este paso?",
     "options": [
       {"id": "practice", "label": "Continuar"},
       {"id": "review", "label": "Solo ver el ejemplo"},
@@ -81,288 +81,243 @@ Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 }
 ```
 
-**Indicaciones tras la seleccion:**
-Entrada:
-```
-Por favor, verifique el estado de autenticación de GCP (Google Cloud Platform).
+**Indicaciones tras la selección:**
 
-Elementos a verificar:
-1. Si gcloud CLI está instalado
-2. Cuenta de autenticación actual
-3. ID del proyecto actual
-4. Estado de Application Default Credentials (ADC)
+Active su entorno virtual y ejecute estos comandos.
 
-Si hay problemas, proporcione las soluciones.
-```
-
-**Resultado esperado:** Se muestra el estado de autenticacion y se proporcionan los pasos de configuracion segun sea necesario.
-
----
-
-## 🚀 Step 2: Run Authentication (If Not Configured)
-
-Si la autenticacion no esta configurada, configurela con el siguiente prompt:
-
-Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
-
-**Configuracion de AskQuestion:**
-```json
-{
-  "title": "🚀 Step 2: Run Authentication (If Not Configured)",
-  "questions": [{
-    "id": "step_action",
-    "prompt": "Que desea hacer con este paso?",
-    "options": [
-      {"id": "practice", "label": "Continuar"},
-      {"id": "review", "label": "Solo ver el ejemplo"},
-      {"id": "skip", "label": "Omitir"}
-    ]
-  }]
-}
-```
-
-**Indicaciones tras la seleccion:**
-Entrada:
-```
-Por favor, configure la autenticación para acceder a BigQuery.
-
-Autenticación a ejecutar:
-1. gcloud auth login (autenticación principal)
-2. gcloud auth application-default login (para Python SDK)
-
-Por favor, ejecute cada comando y
-confirme si fueron exitosos.
-```
-
-**Resultado esperado:** Se abre el navegador y se completa la autenticacion con su cuenta de Google.
-
----
-
-## 🚀 Step 3: BigQuery Connection Test
-
-Despues de completar la autenticacion, pruebe la conexion a BigQuery:
-
-Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
-
-**Configuracion de AskQuestion:**
-```json
-{
-  "title": "🚀 Step 3: BigQuery Connection Test",
-  "questions": [{
-    "id": "step_action",
-    "prompt": "Que desea hacer con este paso?",
-    "options": [
-      {"id": "practice", "label": "Continuar"},
-      {"id": "review", "label": "Solo ver el ejemplo"},
-      {"id": "skip", "label": "Omitir"}
-    ]
-  }]
-}
-```
-
-**Indicaciones tras la seleccion:**
-Entrada:
-```
-Por favor, ejecute una prueba de conexión a BigQuery.
-
-Contenido de la prueba:
-1. Inicializar el cliente Python de BigQuery
-2. Obtener el ID del proyecto actual
-3. Ejecutar una consulta de prueba simple
-
-Consulta de prueba:
-SELECT CURRENT_TIMESTAMP() as current_time,
-       @@project_id as project_id,
-       "conexion_exitosa" as status
-```
-
-**Resultado esperado:** Se muestra un mensaje de conexion exitosa y el ID del proyecto.
-
----
-
-## 🚀 Step 4: Access Public Datasets
-
-Acceda al conjunto de datos publico de Google (muestra de E-commerce GA4):
-
-Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
-
-**Configuracion de AskQuestion:**
-```json
-{
-  "title": "🚀 Step 4: Access Public Datasets",
-  "questions": [{
-    "id": "step_action",
-    "prompt": "Que desea hacer con este paso?",
-    "options": [
-      {"id": "practice", "label": "Continuar"},
-      {"id": "review", "label": "Solo ver el ejemplo"},
-      {"id": "skip", "label": "Omitir"}
-    ]
-  }]
-}
-```
-
-**Indicaciones tras la seleccion:**
-Entrada:
-```
-Por favor, verifique el acceso al conjunto de datos público de BigQuery
-(muestra de E-commerce GA4).
-
-Consulta de prueba:
-SELECT
-    COUNT(*) as event_count,
-    COUNT(DISTINCT user_pseudo_id) as unique_users
-FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210101`
-
-Por favor, muestre los resultados.
-```
-
-**Resultado esperado:** Se muestran el recuento de eventos y el recuento de usuarios del conjunto de datos de muestra de GA4.
-
----
-
-## ⚠️ Problemas comunes y soluciones
-
-Utilice AskQuestion para seleccionar el problema y luego siga las indicaciones.
-
-**Configuracion de AskQuestion:**
-```json
-{
-  "title": "Seleccione el problema",
-  "questions": [{
-    "id": "trouble",
-    "prompt": "Seleccione el problema que corresponda",
-    "options": [
-      {"id": "trouble_1", "label": "gcloud: command not found"},
-      {"id": "trouble_2", "label": "File xxx was not found"},
-      {"id": "trouble_3", "label": "403 Forbidden / Permission denied"},
-      {"id": "trouble_4", "label": "Reauthentication needed"}
-    ]
-  }]
-}
-```
-
-
-### Problema 1: "gcloud: command not found"
-**Causa:** gcloud CLI no esta instalado
-**Prompt de solucion:**
-```
-Por favor, muestre cómo instalar gcloud CLI (Google Cloud SDK).
-Proporcione los pasos para macOS.
-```
-
-### Problema 2: "File xxx was not found"
-**Causa:** La variable de entorno GOOGLE_APPLICATION_CREDENTIALS apunta a una ruta invalida
-**Prompt de solucion:**
-```
-Por favor, verifique la variable de entorno GOOGLE_APPLICATION_CREDENTIALS.
-Si tiene un valor inválido, muestre cómo borrarlo.
-```
-
-### Problema 3: "403 Forbidden / Permission denied"
-**Causa:** No tiene permisos de BigQuery
-**Prompt de solucion:**
-```
-Por favor, indique los permisos IAM necesarios para acceder a BigQuery.
-Además, muestre cómo verificar los permisos configurados en la cuenta actual.
-```
-
-### Problema 4: "Reauthentication needed"
-**Causa:** El token de autenticacion ha expirado
-**Prompt de solucion:**
-```
-El token de autenticación de BigQuery ha expirado.
-Por favor, ejecute la reautenticación.
-```
-
-### Resetting ADC Authentication
-Si `GOOGLE_APPLICATION_CREDENTIALS` apunta a una ruta antigua:
 ```bash
-unset GOOGLE_APPLICATION_CREDENTIALS
-gcloud auth application-default login
+python -m pip install marimo pandas openpyxl
+marimo --version
+python -c "import pandas, openpyxl; print(pandas.__version__, openpyxl.__version__)"
+mkdir -p output/module8
+```
+
+**Resultado esperado:** Se instalan las tres bibliotecas y se muestran sus versiones.
+
+---
+
+## 🚀 Step 2: Crear datos ficticios de clientes
+
+Use AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
+
+**Configuración de AskQuestion:**
+```json
+{
+  "title": "🚀 Step 2: Crear datos ficticios de clientes",
+  "questions": [{
+    "id": "step_action",
+    "prompt": "¿Qué desea hacer con este paso?",
+    "options": [
+      {"id": "practice", "label": "Continuar"},
+      {"id": "review", "label": "Solo ver el ejemplo"},
+      {"id": "skip", "label": "Omitir"}
+    ]
+  }]
+}
+```
+
+**Indicaciones tras la selección:**
+
+Cree `output/module8/customers.csv` con el siguiente contenido. Incluye a propósito un valor vacío y un duplicado.
+
+```csv
+customer_id,region,signup_date,orders,total_amount
+C001,Norte,2026-01-15,3,12800
+C002,Sur,2026-01-22,1,4500
+C003,Norte,2026-02-03,5,31200
+C004,Este,2026-02-18,2,
+C005,Sur,2026-03-05,4,22400
+C006,Este,2026-03-21,1,3900
+C007,Norte,2026-04-02,6,45600
+C008,Sur,2026-04-19,2,9800
+C008,Sur,2026-04-19,2,9800
+```
+
+Después conviértalo también a formato Excel.
+
+```bash
+python -c "import pandas as pd; pd.read_csv('output/module8/customers.csv').to_excel('output/module8/customers.xlsx', sheet_name='customers', index=False)"
+```
+
+> **📝 Para hojas de cálculo**: En Google Sheets, guarde el archivo como `.xlsx` o `.csv` desde "Archivo > Descargar" y siga los mismos pasos. Si usa su propio archivo, elija datos ficticios o públicos.
+
+**Resultado esperado:** `customers.csv` y `customers.xlsx` aparecen en `output/module8/`.
+
+---
+
+## 🚀 Step 3: Cargar con pandas y revisar
+
+Use AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
+
+**Configuración de AskQuestion:**
+```json
+{
+  "title": "🚀 Step 3: Cargar con pandas y revisar",
+  "questions": [{
+    "id": "step_action",
+    "prompt": "¿Qué desea hacer con este paso?",
+    "options": [
+      {"id": "practice", "label": "Continuar"},
+      {"id": "review", "label": "Solo ver el ejemplo"},
+      {"id": "skip", "label": "Omitir"}
+    ]
+  }]
+}
+```
+
+**Indicaciones tras la selección:**
+
+Escriba este prompt.
+
+```text
+Carga output/module8/customers.xlsx con pandas.
+Muestra lo siguiente en orden.
+1. Las primeras 5 filas
+2. info() (tipos de columna y valores vacíos)
+3. describe()
+4. La cantidad de valores duplicados en customer_id
+```
+
+**Resultado esperado:** Se cargan 9 filas. Encuentra 1 valor vacío en `total_amount` y 1 `customer_id` duplicado.
+
+---
+
+## 🚀 Step 4: Llevar los datos a un notebook de Marimo
+
+Use AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
+
+**Configuración de AskQuestion:**
+```json
+{
+  "title": "🚀 Step 4: Llevar los datos a un notebook de Marimo",
+  "questions": [{
+    "id": "step_action",
+    "prompt": "¿Qué desea hacer con este paso?",
+    "options": [
+      {"id": "practice", "label": "Continuar"},
+      {"id": "review", "label": "Solo ver el ejemplo"},
+      {"id": "skip", "label": "Omitir"}
+    ]
+  }]
+}
+```
+
+**Indicaciones tras la selección:**
+
+Cree `output/module8/import_notebook.py` con el siguiente contenido.
+
+```python
+import marimo
+
+app = marimo.App()
+
+
+@app.cell
+def _():
+    import marimo as mo
+    import pandas as pd
+    return mo, pd
+
+
+@app.cell
+def _(mo, pd):
+    raw = pd.read_excel(mo.notebook_dir() / "customers.xlsx", sheet_name="customers")
+    raw
+    return (raw,)
+
+
+@app.cell
+def _(mo, raw):
+    mo.md(f"Filas: {len(raw)} / IDs duplicados: {raw['customer_id'].duplicated().sum()} / Importes vacíos: {raw['total_amount'].isna().sum()}")
+    return
+
+
+@app.cell
+def _(raw):
+    cleaned = raw.drop_duplicates(subset="customer_id")
+    cleaned
+    return (cleaned,)
+
+
+@app.cell
+def _(cleaned):
+    by_region = cleaned.groupby("region", as_index=False)["total_amount"].sum()
+    by_region
+    return
+
+
+if __name__ == "__main__":
+    app.run()
+```
+
+Después ábralo en el navegador.
+
+```bash
+marimo edit output/module8/import_notebook.py
+```
+
+```text
+Salida: output/module8/import_notebook.py
+```
+
+**Resultado esperado:** Verá la tabla cargada, la tabla sin duplicados y los totales por región.
+
+---
+
+## ⚠️ Problemas frecuentes y soluciones
+
+### Problema 1: Aparece ModuleNotFoundError
+**Causa:** El comando se ejecuta fuera del entorno virtual
+**Prompt de solución:**
+```text
+Activa el entorno virtual y ejecuta python -m pip install marimo pandas openpyxl.
+```
+
+### Problema 2: No se encuentra el archivo
+**Causa:** El notebook y los datos están en carpetas distintas
+**Prompt de solución:**
+```text
+Lista el contenido de output/module8/ y comprueba que import_notebook.py y customers.xlsx estén en la misma carpeta.
+```
+
+### Problema 3: Aparece un error de variable redefinida
+**Causa:** Marimo define cada variable en una sola celda
+**Prompt de solución:**
+```text
+Revisa el nombre de la variable del error y cámbialo en una de las celdas.
 ```
 
 ---
 
 ## ✅ Punto de control
-- [ ] gcloud CLI is installed
-- [ ] Authentication completed with gcloud auth login
-- [ ] ADC configured with gcloud auth application-default login
-- [ ] BigQuery client initialized
-- [ ] Test query executed successfully
-- [ ] Accessed public dataset (GA4 Sample)
-
----
-
-## 📚 Suplementario: Multi-project environment
-
-When managing multiple GCP projects:
-
-```
-Por favor, muestre cómo crear perfiles de configuración de gcloud
-para administrar múltiples proyectos de GCP.
-
-Ejemplo:
-- project-a: entorno de desarrollo
-- project-b: entorno de producción
-
-También muestre cómo cambiar entre perfiles.
-```
-
-
----
-
-## 📋 Vista previa de entregables
-
-Los entregables de esta leccion son salidas de terminal.
-
-### Ejemplo de salida esperada
-```
-┌─────────────────────────────────────┐
-│  Resultado de la ejecución               │
-│  Estado: ✅ Éxito                        │
-│  Registros procesados: N                 │
-└─────────────────────────────────────┘
-```
-
-> 💡 Para guardar la salida en un archivo, agregue ` > output/result.txt` al final del comando
-
----
-
-## ✅ Verificacion de finalizacion
-Pegue lo siguiente en el chat para verificar la finalizacion:
-
-```
-# Verificación de finalización: Verifique que los archivos de salida esperados se hayan generado en la carpeta output/.
-```
-
-**Resultado esperado:** Se muestra un juicio de aprobado/no aprobado y los elementos faltantes.
+- [ ] Instaló las bibliotecas
+- [ ] Creó los archivos CSV y Excel
+- [ ] Encontró el valor vacío y el duplicado
+- [ ] Abrió el notebook de Marimo y mostró las tablas
 
 ---
 
 ## ➡️ Siguientes pasos
 
-Esta seccion esta completa. Inicie la siguiente seccion o abra una nueva ventana para comenzar una nueva seccion.
+En la Lesson 8-2 se conectará a BigQuery. La Lesson 8-2 usa un proyecto de Google Cloud.
 
-Utilice AskQuestion para elegir.
-
-**Configuracion de AskQuestion:**
+**Configuración de AskQuestion:**
 ```json
 {
   "title": "Elija el siguiente paso",
   "questions": [{
     "id": "next_step",
-    "prompt": "Elija que hacer a continuacion",
+    "prompt": "Elija qué hacer a continuación",
     "options": [
-      {"id": "next_auto", "label": "Iniciar siguiente seccion (/next_lesson)"},
+      {"id": "next_auto", "label": "Iniciar siguiente sección (/next_lesson)"},
       {"id": "next_window", "label": "Iniciar en nueva ventana (/start-8-2)"},
-      {"id": "finish", "label": "Terminar aqui"}
+      {"id": "finish", "label": "Terminar aquí"}
     ]
   }]
 }
 ```
 
-**Indicaciones tras la seleccion:**
+**Indicaciones tras la selección:**
 - next_auto → /next_lesson
 - next_window → Abrir nueva ventana con /start-8-2
 - finish → Finalizar

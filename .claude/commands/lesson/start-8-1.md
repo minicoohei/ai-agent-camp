@@ -1,35 +1,37 @@
 ---
 description: "Lesson command"
 chapter: "courses/aiagent/lesson03-core/module08-data-analysis"
-duration: "約25分"
+duration: "約20分"
 prerequisites: ["start-0-3"]
-level: "intermediate"
-tags: ["data", "bigquery", "gcp", "authentication"]
-nonInteractiveMode: incompatible
+level: "beginner"
+tags: ["data", "marimo", "excel", "spreadsheet"]
+nonInteractiveMode: deferred
 ---
-# 🎓 Lesson 8-1: BigQuery接続と認証設定
+# 🎓 Lesson 8-1: Excel / スプレッドシートから Marimo へ取り込み
 
 ## 📍 このセッションでやること
 
-**Lesson 8-1: BigQuery接続と認証設定** へようこそ！
+**Lesson 8-1: Excel / スプレッドシートから Marimo へ取り込み** へようこそ！
 
 | 項目 | 内容 |
 |------|------|
-| ゴール | GCP認証を設定し、BigQueryに接続して公開データセットにアクセスする |
-| 所要時間 | 約25分 |
-| 使うスキル | bigquery-auth, gcloud CLI |
-| 前提条件 | Google Cloud プロジェクトへのアクセス権限、Python 3.8以上、gcloud CLI インストール済み |
+| ゴール | 表計算のデータを Marimo ノートブックに読み込み、中身を確かめる |
+| 所要時間 | 約20分 |
+| 使うツール | pandas, openpyxl, marimo |
+| 前提条件 | Python の仮想環境が使えること（Google Cloud は不要） |
 | 教材ページ | [Module 8: データ分析](https://ai-agent.camp/ja/course/module-8) を並行参照 |
 
 **このセッションの流れ:**
-1. GCP認証の確認
-2. 認証の実行（未設定の場合）
-3. BigQuery接続テスト
-4. 公開データセットへのアクセス
+1. 環境を準備する
+2. 架空の顧客データを作る
+3. pandas で読み込んで中身を確かめる
+4. Marimo ノートブックに取り込む
 
-セッション終了時には、BigQueryでクエリを実行できる状態になっています。
+セッション終了時には、手元の表計算データを Marimo で扱える状態になります。
 
-> **💡 ヒント**: AIの応答が途中で止まった場合は「続きを表示して」「止まってるよ」と入力すると再開します。これはCursorの仕様で、故障ではありません。
+> **⚠️ データの扱い**: このレッスンは架空のデータを使います。実在の人を特定できるデータは入れないでください。
+
+> **💡 ヒント**: AIの応答が途中で止まった場合は「続きを表示して」と入力すると再開します。
 
 ---
 
@@ -47,7 +49,6 @@ nonInteractiveMode: incompatible
     "options": [
       {"id": "ready", "label": "準備OK！始めましょう"},
       {"id": "check_prereq", "label": "前提条件を確認したい"},
-      {"id": "view_html", "label": "先に教材ページを見たい"},
       {"id": "different_lesson", "label": "別のレッスンに移動したい"}
     ]
   }]
@@ -55,20 +56,19 @@ nonInteractiveMode: incompatible
 ```
 
 (ready → Step 1へ)
-(check_prereq → 前提条件の確認を実行)
-(view_html → 教材ページのパスを案内)
+(check_prereq → `python --version` を実行して結果を案内)
 (different_lesson → モジュール一覧を表示)
 
 ---
 
-## 🚀 Step 1: GCP認証の確認
+## 🚀 Step 1: 環境を準備する
 
-AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
+AskQuestion で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
-**AskQuestionの設定例:**
+**AskQuestionの設定:**
 ```json
 {
-  "title": "🚀 Step 1: GCP認証の確認",
+  "title": "🚀 Step 1: 環境を準備する",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -82,33 +82,28 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 ```
 
 **選択後の案内（例）**:
-入力内容:
-```
-GCP（Google Cloud Platform）の認証状態を確認してください。
 
-確認項目:
-1. gcloud CLI がインストールされているか
-2. 現在の認証アカウント
-3. 現在のプロジェクトID
-4. Application Default Credentials (ADC) の状態
+仮想環境を有効にして、次のコマンドを実行します。
 
-問題があれば、解決方法も教えてください。
+```bash
+python -m pip install marimo pandas openpyxl
+marimo --version
+python -c "import pandas, openpyxl; print(pandas.__version__, openpyxl.__version__)"
+mkdir -p output/module8
 ```
 
-**期待される結果**: 認証状態が表示され、必要に応じて設定手順が案内されます。
+**期待される結果**: 3つのライブラリがインストールされ、バージョンが表示されます。
 
 ---
 
-## 🚀 Step 2: 認証の実行（未設定の場合）
+## 🚀 Step 2: 架空の顧客データを作る
 
-認証が未設定の場合は、以下のプロンプトで設定を行います：
+AskQuestion で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
-AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
-
-**AskQuestionの設定例:**
+**AskQuestionの設定:**
 ```json
 {
-  "title": "🚀 Step 2: 認証の実行（未設定の場合）",
+  "title": "🚀 Step 2: 架空の顧客データを作る",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -122,32 +117,42 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 ```
 
 **選択後の案内（例）**:
-入力内容:
+
+次の内容で `output/module8/customers.csv` を作ります。欠損と重複をわざと1件ずつ入れています。
+
+```csv
+customer_id,region,signup_date,orders,total_amount
+C001,東京,2026-01-15,3,12800
+C002,大阪,2026-01-22,1,4500
+C003,東京,2026-02-03,5,31200
+C004,福岡,2026-02-18,2,
+C005,大阪,2026-03-05,4,22400
+C006,福岡,2026-03-21,1,3900
+C007,東京,2026-04-02,6,45600
+C008,大阪,2026-04-19,2,9800
+C008,大阪,2026-04-19,2,9800
 ```
-BigQueryにアクセスするための認証を設定してください。
 
-実行する認証:
-1. gcloud auth login（メイン認証）
-2. gcloud auth application-default login（Python SDK用）
+続けて Excel 形式にも変換します。
 
-それぞれのコマンドの実行と、
-成功したかどうかの確認をお願いします。
+```bash
+python -c "import pandas as pd; pd.read_csv('output/module8/customers.csv').to_excel('output/module8/customers.xlsx', sheet_name='customers', index=False)"
 ```
 
-**期待される結果**: ブラウザが開き、Googleアカウントでの認証が完了します。
+> **📝 スプレッドシートの場合**: Google スプレッドシートは「ファイル > ダウンロード」から `.xlsx` または `.csv` で保存すると、同じ手順で読み込めます。自分のファイルを使う場合は、架空データか公開データにしてください。
+
+**期待される結果**: `output/module8/` に `customers.csv` と `customers.xlsx` ができます。
 
 ---
 
-## 🚀 Step 3: BigQuery接続テスト
+## 🚀 Step 3: pandas で読み込んで中身を確かめる
 
-認証完了後、BigQueryへの接続をテストします：
+AskQuestion で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
-AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
-
-**AskQuestionの設定例:**
+**AskQuestionの設定:**
 ```json
 {
-  "title": "🚀 Step 3: BigQuery接続テスト",
+  "title": "🚀 Step 3: pandas で読み込んで中身を確かめる",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -161,35 +166,30 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 ```
 
 **選択後の案内（例）**:
-入力内容:
-```
-BigQueryへの接続テストを実行してください。
 
-テスト内容:
-1. BigQuery Pythonクライアントの初期化
-2. 現在のプロジェクトIDの取得
-3. シンプルなテストクエリの実行
+次のプロンプトを入力します。
 
-テストクエリ:
-SELECT CURRENT_TIMESTAMP() as current_time,
-       @@project_id as project_id,
-       "接続成功" as status
+```text
+output/module8/customers.xlsx を pandas で読み込んでください。
+次を順に表示してください。
+1. 先頭5行
+2. info()（列の型と欠損）
+3. describe()
+4. customer_id の重複件数
 ```
 
-**期待される結果**: 接続成功のメッセージとプロジェクトIDが表示されます。
+**期待される結果**: 9行のデータが読み込まれ、`total_amount` の欠損と `customer_id` の重複が1件ずつ見つかるはずです。
 
 ---
 
-## 🚀 Step 4: 公開データセットへのアクセス
+## 🚀 Step 4: Marimo ノートブックに取り込む
 
-Google公開データセット（GA4 Eコマースサンプル）にアクセスします：
+AskQuestion で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
-AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
-
-**AskQuestionの設定例:**
+**AskQuestionの設定:**
 ```json
 {
-  "title": "🚀 Step 4: 公開データセットへのアクセス",
+  "title": "🚀 Step 4: Marimo ノートブックに取り込む",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -203,150 +203,105 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 ```
 
 **選択後の案内（例）**:
-入力内容:
+
+`output/module8/import_notebook.py` の中身は次のとおりです。
+
+```python
+import marimo
+
+app = marimo.App()
+
+
+@app.cell
+def _():
+    import marimo as mo
+    import pandas as pd
+    return mo, pd
+
+
+@app.cell
+def _(mo, pd):
+    raw = pd.read_excel(mo.notebook_dir() / "customers.xlsx", sheet_name="customers")
+    raw
+    return (raw,)
+
+
+@app.cell
+def _(mo, raw):
+    mo.md(f"行数: {len(raw)} / 重複ID: {raw['customer_id'].duplicated().sum()} / 金額の欠損: {raw['total_amount'].isna().sum()}")
+    return
+
+
+@app.cell
+def _(raw):
+    cleaned = raw.drop_duplicates(subset="customer_id")
+    cleaned
+    return (cleaned,)
+
+
+@app.cell
+def _(cleaned):
+    by_region = cleaned.groupby("region", as_index=False)["total_amount"].sum()
+    by_region
+    return
+
+
+if __name__ == "__main__":
+    app.run()
 ```
-BigQuery公開データセット（GA4 Eコマースサンプル）に
-アクセスできるか確認してください。
 
-テストクエリ:
-SELECT
-    COUNT(*) as event_count,
-    COUNT(DISTINCT user_pseudo_id) as unique_users
-FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210101`
+作ったらブラウザで開きます。
 
-結果を表示してください。
+```bash
+marimo edit output/module8/import_notebook.py
 ```
 
-**期待される結果**: GA4サンプルデータセットからイベント数とユーザー数が表示されます。
+```text
+出力先: output/module8/import_notebook.py
+```
+
+**期待される結果**: 読み込んだ表、重複を除いた表、地域ごとの合計が表示されます。
 
 ---
 
 ## ⚠️ よくあるトラブルと解決方法
 
-AskUserQuestion（AskQuestion）でトラブル内容を選んでもらい、押すだけで案内します。
-
-**AskQuestionの設定例:**
-```json
-{
-  "title": "トラブル内容を選択",
-  "questions": [{
-    "id": "trouble",
-    "prompt": "当てはまる内容を1つ選んでください",
-    "options": [
-      {"id": "trouble_1", "label": "gcloud: command not found"},
-      {"id": "trouble_2", "label": "File xxx was not found"},
-      {"id": "trouble_3", "label": "403 Forbidden / Permission denied"},
-      {"id": "trouble_4", "label": "Reauthentication needed"}
-    ]
-  }]
-}
-```
-
-
-### トラブル1: 「gcloud: command not found」
-**原因**: gcloud CLIがインストールされていない
+### トラブル1: ModuleNotFoundError が出る
+**原因**: 仮想環境の外で実行している
 **解決プロンプト**:
-```
-gcloud CLI（Google Cloud SDK）のインストール方法を教えてください。
-macOSでの手順をお願いします。
+```text
+仮想環境を有効にしてから、python -m pip install marimo pandas openpyxl を実行してください。
 ```
 
-### トラブル2: 「File xxx was not found」
-**原因**: 環境変数 GOOGLE_APPLICATION_CREDENTIALS が無効なパスを指している
+### トラブル2: ファイルが見つからない
+**原因**: ノートブックとデータの置き場所が違う
 **解決プロンプト**:
-```
-GOOGLE_APPLICATION_CREDENTIALS 環境変数を確認してください。
-無効な値が設定されている場合は、クリアする方法を教えてください。
+```text
+output/module8/ の中身を一覧にして、import_notebook.py と customers.xlsx が同じフォルダにあるか確認してください。
 ```
 
-### トラブル3: 「403 Forbidden / Permission denied」
-**原因**: BigQueryの権限がない
+### トラブル3: 変数の再定義エラーが出る
+**原因**: Marimo は1つの変数を1つのセルで定義する
 **解決プロンプト**:
-```
-BigQueryにアクセスするために必要なIAM権限を教えてください。
-また、現在のアカウントに設定されている権限を確認する方法も教えてください。
-```
-
-### トラブル4: 「Reauthentication needed」
-**原因**: 認証トークンの期限切れ
-**解決プロンプト**:
-```
-BigQueryの認証トークンが期限切れになっています。
-再認証を実行してください。
-```
-
-### ADC認証のリセット
-`GOOGLE_APPLICATION_CREDENTIALS` が古いパスを指している場合:
-```bash
-unset GOOGLE_APPLICATION_CREDENTIALS
-gcloud auth application-default login
+```text
+エラーに出ている変数名を確認して、片方のセルの変数名を変えてください。
 ```
 
 ---
 
 ## ✅ チェックポイント
-- [ ] gcloud CLI がインストールされている
-- [ ] gcloud auth login で認証が完了した
-- [ ] gcloud auth application-default login で ADC が設定された
-- [ ] BigQueryクライアントが初期化できた
-- [ ] テストクエリが実行できた
-- [ ] 公開データセット（GA4 Sample）にアクセスできた
-
----
-
-## 📚 補足: マルチプロジェクト環境
-
-複数のGCPプロジェクトを使い分ける場合：
-
-```
-複数のGCPプロジェクトを管理するための
-gcloud設定プロファイルの作成方法を教えてください。
-
-例:
-- project-a: 開発環境
-- project-b: 本番環境
-
-プロファイルの切り替え方法も教えてください。
-```
-
-
----
-
-## 📋 成果物プレビュー
-
-このレッスンの成果物はターミナル出力です。
-
-### 期待される出力例
-```
-┌─────────────────────────────────────┐
-│  コマンド実行結果                      │
-│  ステータス: ✅ 成功                   │
-│  処理件数: N件                        │
-└─────────────────────────────────────┘
-```
-
-> 💡 出力をファイルに保存するには、コマンド末尾に ` > output/result.txt` を追加
-
----
-
-## ✅ 完了チェック
-以下をCursorのチャットに貼り付けて、完了状況を確認してください:
-
-```
-# 完了確認: output/ フォルダに期待される出力ファイルが生成されているか確認してください。
-```
-
-**期待される結果**: 完了/未完の判定と不足項目が表示されます。
+- [ ] ライブラリをインストールできた
+- [ ] CSV と Excel の2つのファイルを作れた
+- [ ] 欠損と重複を見つけられた
+- [ ] Marimo ノートブックを開いて表を表示できた
 
 ---
 
 ## ➡️ 次のステップ
 
-これでこのセクションは完了です。次のセクションを始めるか、新しいウィンドウを開いて、新しいセクションを開始してください。
+次の Lesson 8-2 では BigQuery に接続します。8-2 では Google Cloud のプロジェクトを使います。
 
-AskUserQuestion（AskQuestion）で選べます。
-
-**AskQuestionの設定例:**
+**AskQuestionの設定:**
 ```json
 {
   "title": "次のステップを選択",

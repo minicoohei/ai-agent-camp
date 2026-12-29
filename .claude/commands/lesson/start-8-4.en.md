@@ -1,32 +1,32 @@
 ---
 description: "Lesson command"
 chapter: "courses/aiagent/lesson03-core/module08-data-analysis"
-prerequisites: ["start-8-1", "start-8-2", "start-8-3"]
-duration: "~35 min"
+prerequisites: ["start-8-2", "start-8-3"]
+duration: "~40 min"
 level: "intermediate"
-tags: ["data", "visualization", "dashboard", "matplotlib"]
+tags: ["data", "marimo", "dashboard", "visualization"]
 nonInteractiveMode: deferred
 ---
-# 🎓 Lesson 8-4: Data Visualization and Dashboard Creation
+# 🎓 Lesson 8-4: Interactive Analysis with Marimo Notebooks
 
 ## 📍 What You'll Do
 
-**Lesson 8-4: Visualization and Dashboards** !
+**Lesson 8-4: Interactive Dashboard with Marimo** !
 
 | Item | Details |
 |------|------|
-| Goal | Create charts with matplotlib/seaborn and build dashboards |
-| Duration | ~35 min |
-| Skills used | data-analyst, visualization libraries |
-| Prerequisites | Lesson 8-1 through 8-3 completed, BigQuery connected |
+| Goal | Build a reactive dashboard for BigQuery data with Marimo |
+| Duration | ~40 min |
+| Skills used | data-analyst, Marimo |
+| Prerequisites | Lesson 8-2 and 8-3 completed, BigQuery connected |
 | Course page | [Module 8: Data Analysis](https://ai-agent.camp/en/course/module-8) alongside this lesson |
 
 **Session flow:**
-1. Create various charts
-2. Combine multiple charts
-3. Complete the dashboard and output reports
+1. Set up the Marimo environment
+2. Load and visualize BigQuery data
+3. Dynamic filter and chart updates
 
-By the end of this session, you will be able to create analysis reports and dashboards.
+By the end of this session, you will be able to create interactive analysis notebooks.
 
 > **💡 Hint**: If the AI response stops midway, type "please continue" or "keep going" to resume. This is a Cursor behavior, not a malfunction.
 
@@ -60,61 +60,14 @@ Let's first check that everything is ready.
 
 ---
 
-## 🔧 Step 0: Environment Setup (Japanese Font Settings & Data Preparation)
-
-To display Japanese correctly in charts, first configure the fonts. Add the following code at the beginning of your script:
-
-```python
-import matplotlib
-import matplotlib.pyplot as plt
-
-# Japanese font settings (auto-detect OS)
-import platform
-_system = platform.system()
-if _system == "Darwin":
-    matplotlib.rcParams['font.family'] = 'Hiragino Sans'
-elif _system == "Windows":
-    matplotlib.rcParams['font.family'] = 'MS Gothic'
-else:
-    matplotlib.rcParams['font.family'] = 'Noto Sans CJK JP'
-```
-
-### Fallback When BigQuery Connection Fails
-
-Even if GCP authentication doesn't work, you can proceed with the lesson using sample data. Create a local DataFrame as follows:
-
-```python
-import pandas as pd
-
-# Shakespeare-style sample data (no BigQuery required)
-sample_data = pd.DataFrame({
-    'corpus': ['hamlet', 'macbeth', 'othello', 'kinglear', 'tempest',
-               'juliuscaesar', 'romeoand', 'midsummer', 'merchantof', 'twelfthnight'],
-    'unique_words': [4828, 3896, 3885, 3766, 3309, 3032, 3000, 2930, 2892, 2780],
-    'total_words': [32446, 18314, 27602, 27619, 17780, 20876, 25689, 17121, 22152, 20890]
-})
-
-# Time series sample data (GA4-style)
-import numpy as np
-dates = pd.date_range('2021-01-01', periods=10, freq='D')
-sample_timeseries = pd.DataFrame({
-    'date': dates,
-    'event_count': np.random.randint(500, 2000, size=10)
-})
-```
-
-> **💡 Hint**: If you already have a BigQuery connection, run queries directly. If you cannot connect, use the sample data above as an alternative.
-
----
-
-## 🚀 Step 1: Create a Basic Bar Chart
+## 🚀 Step 1: Install and Launch Marimo
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 1: Create a Basic Bar Chart",
+  "title": "🚀 Step 1: Install and Launch Marimo",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -129,40 +82,30 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
-```text
-Using the BigQuery Shakespeare dataset,
-please visualize the unique word count by work as a horizontal bar chart.
+```
+Please set up the Marimo environment.
 
-Query:
-SELECT corpus, COUNT(DISTINCT word) as unique_words
-FROM bigquery-public-data.samples.shakespeare
-GROUP BY corpus
-ORDER BY unique_words DESC
-LIMIT 10
+1. Check if Marimo is installed
+2. Also check required packages (altair, pandas)
+3. Install if not already installed
 
-Chart requirements:
-- Horizontal bar chart (barh)
-- Title: "Unique Word Count by Shakespeare Work"
-- X-axis label: "Unique Word Count"
-- Save at high resolution (dpi=150)
-
-Output: ~/ai-agent-camp/output/chart-4-4-bar.png
+After installation, display the version to verify it works.
 ```
 
-**Expected result:** A horizontal bar chart is generated and saved to file.
+**Expected result:** Marimo and related packages are installed and version is displayed.
 
 ---
 
-## 🚀 Step 2: Time Series Line Chart
+## 🚀 Step 2: Create a New Marimo Notebook
 
-Visualize time series trends:
+Create a notebook for GA4 analysis:
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 2: Time Series Line Chart",
+  "title": "🚀 Step 2: Create a New Marimo Notebook",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -177,36 +120,33 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
-```text
-Please visualize the daily event count from GA4 data as a line chart.
+```
+Please create a Marimo notebook for GA4 data analysis.
 
-Period: 2021-01-01 to 2021-01-10
+File: ~/ai-agent-camp/notebooks/ga4_analysis_dashboard.py
 
-Chart requirements:
-- Line chart + markers
-- X-axis: Date
-- Y-axis: Event count
-- Add grid lines
-- Title: "Daily Event Count Trend"
-- Save at high resolution (dpi=150)
+Initial cell contents:
+1. Import libraries (marimo, pandas, altair, bigquery)
+2. Initialize BigQuery client
+3. Title and dashboard description
 
-Output: ~/ai-agent-camp/output/chart-4-4-line.png
+Please also show me how to launch Marimo and open it in the browser.
 ```
 
-**Expected result:** A time series line chart is generated.
+**Expected result:** The notebook file is created and the startup command is provided.
 
 ---
 
-## 🚀 Step 3: Distribution Histogram
+## 🚀 Step 3: Add Interactive UI Components
 
-Create a histogram to check the data distribution:
+Add UI components for filtering:
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 3: Distribution Histogram",
+  "title": "🚀 Step 3: Add Interactive UI Components",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -221,39 +161,31 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
-```text
-Please visualize the word occurrence distribution in the Shakespeare dataset
-as a histogram.
+```
+Please add interactive filters to the Marimo notebook.
 
-Conditions:
-- Words with occurrence count greater than 0 and less than 100
-- Number of bins: 50
+UI components to add:
+1. Date range selection (start date, end date text boxes)
+2. Event type dropdown (ALL, view_item, add_to_cart, purchase)
+3. Display count slider (5-50 items)
 
-Chart requirements:
-- Histogram
-- X-axis: "Word Occurrence Count"
-- Y-axis: "Frequency"
-- Title: "Word Occurrence Distribution"
-- Grid lines on vertical axis
-- Save at high resolution (dpi=150)
-
-Output: ~/ai-agent-camp/output/chart-4-4-hist.png
+Please generate the code for each component.
 ```
 
-**Expected result:** A histogram showing the distribution of occurrences is generated.
+**Expected result:** Marimo code for each UI component is generated.
 
 ---
 
-## 🚀 Step 4: Scatter Plot and Correlation Analysis
+## 🚀 Step 4: Reactive Data Fetching
 
-Visualize the relationship between 2 variables with a scatter plot:
+Create cells that fetch data based on UI component values:
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 4: Scatter Plot and Correlation Analysis",
+  "title": "🚀 Step 4: Reactive Data Fetching",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -268,35 +200,33 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
-```text
-Please visualize the relationship between "Unique Word Count" and "Total Word Count"
-of Shakespeare works as a scatter plot.
+```
+Please create a cell that uses Marimo's cache feature
+to fetch GA4 data for the selected date range.
 
-Chart requirements:
-- Scatter plot
-- X-axis: Unique word count
-- Y-axis: Total word count
-- Add labels with work names at each point
-- Grid lines
-- Save at high resolution (dpi=150)
+Requirements:
+- Enable caching with @mo.cache decorator
+- Accept date range (date_start, date_end) as parameters
+- Get daily event count and unique user count
+- Return results as DataFrame
 
-Output: ~/ai-agent-camp/output/chart-4-4-scatter.png
+Please generate the code.
 ```
 
-**Expected result:** A scatter plot showing correlations is generated.
+**Expected result:** A data retrieval function with caching is generated.
 
 ---
 
-## 🚀 Step 5: Create a Dashboard
+## 🚀 Step 5: Create Charts with Altair
 
-Combine multiple charts into a single image:
+Add charts to visualize data:
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 5: Create a Dashboard",
+  "title": "🚀 Step 5: Create Charts with Altair",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -311,27 +241,23 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
-```text
-Please combine the charts created in Module 8
-into a 4-panel dashboard.
+```
+Please generate Marimo cells that create the following charts with Altair.
 
-Layout:
-┌────────────────┬────────────────┐
-│  Bar Chart     │  Line Chart    │
-│ (Category agg) │ (Time series)  │
-├────────────────┼────────────────┤
-│  Scatter Plot  │  Histogram     │
-│ (Correlation)  │ (Distribution) │
-└────────────────┴────────────────┘
+1. Daily event count line chart
+   - X-axis: Date
+   - Y-axis: Event count
+   - Tooltip: Date, event count, user count
 
-Size: 16x12 inches
-Overall title: "GA4 & Shakespeare Data Analysis Dashboard"
-Save at high resolution (dpi=150)
+2. Event type bar chart
+   - X-axis: Event count
+   - Y-axis: Event name (descending)
+   - Color: Gradient based on percentage
 
-Output: ~/ai-agent-camp/output/dashboard-4-4.png
+Please wrap each chart with mo.ui.altair_chart().
 ```
 
-**Expected result:** A dashboard image with 4 charts is generated.
+**Expected result:** Interactive Altair chart code is generated.
 
 ---
 
@@ -347,104 +273,84 @@ Use AskQuestion to select the issue, then follow the guidance.
     "id": "trouble",
     "prompt": "Select the issue that applies",
     "options": [
-      {"id": "trouble_1", "label": "Charts not displaying"},
-      {"id": "trouble_2", "label": "Japanese characters are garbled"},
-      {"id": "trouble_3", "label": "Memory error occurs"},
-      {"id": "trouble_4", "label": "Chart appearance is poor"}
+      {"id": "trouble_1", "label": "Marimo won't start"},
+      {"id": "trouble_2", "label": "Cells not updating (reactivity issue)"},
+      {"id": "trouble_3", "label": "BigQuery query is slow"},
+      {"id": "trouble_4", "label": "Charts not displaying"}
     ]
   }]
 }
 ```
 
 
-### Issue 1: "Charts don't display"
-**Cause:** matplotlib backend settings
+### Issue 1: "Marimo won't start"
+**Cause:** Incomplete installation
 **Solution prompt:**
-```text
-Please check the matplotlib backend.
-Please show me how to switch to the 'Agg' backend for file saving.
+```
+Please reinstall Marimo.
+uv add --upgrade marimo
+
+After installation, verify with marimo --version.
 ```
 
-### Issue 2: "Japanese characters are garbled"
-**Cause:** Japanese font is not configured
+### Issue 2: "Cells don't update (reactivity issue)"
+**Cause:** Duplicate variable names
 **Solution prompt:**
-```text
-Please show me how to configure fonts for displaying
-Japanese correctly in matplotlib.
-Please provide the settings for macOS.
+```
+Please explain Marimo's variable naming rules.
+Please describe how to use different suffixes per cell
+(_fetch, _prep, _dyn, etc.).
 ```
 
-### Issue 3: "Memory error occurs"
-**Cause:** Too much data
+### Issue 3: "BigQuery query is slow"
+**Cause:** Cache is not working
 **Solution prompt:**
-```text
-Please show me how to optimize memory when plotting large amounts of data.
-Please explain approaches using sampling and aggregation.
+```
+Please show me the correct way to use Marimo's @mo.cache decorator.
+Also, please show me how to clear the cache.
 ```
 
-### Issue 4: "Charts don't look good"
-**Cause:** Default style settings
+### Issue 4: "Charts don't display"
+**Cause:** Altair encoding error
 **Solution prompt:**
-```text
-Please show me how to improve chart style with seaborn.
-Please provide easy-to-read style settings for presentations.
+```
+Please diagnose the error where Altair charts are not displaying.
+Please check if the DataFrame types and chart encoding
+are consistent.
 ```
 
 ---
 
 ## ✅ Checkpoint
-- [ ] Created basic bar chart
-- [ ] Expressed time series data as line chart
-- [ ] Visualized distribution with histogram
-- [ ] Analyzed 2-variable relationship with scatter plot
-- [ ] Combined multiple charts into dashboard
-- [ ] Saved at high resolution (dpi=150+)
+- [ ] Marimo launched successfully
+- [ ] BigQuery client initialized
+- [ ] Date input field works
+- [ ] Dropdown filter works
+- [ ] Slider works
+- [ ] Cache function (@mo.cache) works
+- [ ] Altair charts update dynamically
+- [ ] Verified that multiple cells update in coordination
 
 ---
 
-## 🛠️ Troubleshooting
+## 📚 Important Marimo Features
 
-- Charts don't display
-- Japanese fonts are broken
-- Memory error occurs
+### Variable Naming Rules
+| Purpose | Suffix | Example |
+|------|------|----|
+| Data fetch | `_fetch` | `df_daily_fetch` |
+| Preprocessing | `_prep` | `df_events_prep` |
+| Dynamic filter | `_dyn` | `chart_events_dyn` |
+| Statistical calc | `_calc` | `total_events_calc` |
 
-### Charts Not Displaying
-Check the matplotlib backend and switch to `Agg` for saving if needed.
-
-### Japanese Font Rendering Issues
-Add Japanese font settings and adjust font name priority.
-
-### Memory Error Occurs
-Sample the data or pre-aggregate before visualization.
-
-### Choosing Between seaborn and matplotlib
-- **matplotlib**: Best for fine-grained customization or placing multiple charts in dashboards using `subplot`
-- **seaborn**: Best for creating statistical visualizations (heatmaps, pair plots, box plots, etc.) cleanly with less code. Use `sns.set_theme(style='whitegrid')` to improve appearance globally
-- You can combine both. A common pattern is to draw with seaborn and adjust axis labels and titles with matplotlib
-
----
-
-## 📚 How to Choose Chart Types
-
-| Chart Type | Use Case | Example |
-|-------------|------|-----|
-| Bar chart | Comparison between categories | Sales by country, headcount by dept |
-| Line chart | Time series trends | Daily sales trends |
-| Scatter plot | 2-variable relationship | Price vs. sales volume |
-| Histogram | Distribution check | Age distribution |
-| Pie chart | Composition ratio | Market share |
-| Heatmap | 2D data density | Correlation matrix |
-
----
-
-## 🎉 Module 8 Complete!
-
-Congratulations! You have acquired the following skills:
-- BigQuery connection and authentication
-- Running exploratory data analysis (EDA)
-- Interactive analysis with Marimo
-- Creating various chart types
-- Building dashboards
+### Commonly Used UI Components
+```python
+mo.ui.text(...)       # Text input
+mo.ui.dropdown(...)   # Dropdown
+mo.ui.slider(...)     # Slider
+mo.ui.table(...)      # Table display
+mo.ui.altair_chart()  # Chart display
+```
 
 
 ---
@@ -454,7 +360,7 @@ Congratulations! You have acquired the following skills:
 The deliverables for this lesson are terminal outputs.
 
 ### Expected Output Example
-```text
+```
 ┌─────────────────────────────────────┐
 │  Command execution result               │
 │  Status: ✅ Success                      │
@@ -469,7 +375,7 @@ The deliverables for this lesson are terminal outputs.
 ## ✅ Completion Check
 Paste the following into chat to verify completion:
 
-```text
+```
 # Completion check: Please verify that the expected output files have been generated in the output/ folder.
 ```
 
@@ -492,7 +398,7 @@ Use AskQuestion to choose.
     "prompt": "Choose what to do next",
     "options": [
       {"id": "next_auto", "label": "Start next section (/next_lesson)"},
-      {"id": "next_window", "label": "Start in new window (/start-9-1)"},
+      {"id": "next_window", "label": "Start in new window (/start-8-5)"},
       {"id": "finish", "label": "Finish here"}
     ]
   }]
@@ -501,5 +407,5 @@ Use AskQuestion to choose.
 
 **Guidance after selection:**
 - next_auto → /next_lesson
-- next_window → Open new window with /start-9-1
+- next_window → Open new window with /start-8-5
 - finish → End

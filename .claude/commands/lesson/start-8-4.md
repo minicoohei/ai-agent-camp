@@ -1,32 +1,32 @@
 ---
 description: "Lesson command"
 chapter: "courses/aiagent/lesson03-core/module08-data-analysis"
-prerequisites: ["start-8-1", "start-8-2", "start-8-3"]
-duration: "約35分"
+prerequisites: ["start-8-2", "start-8-3"]
+duration: "約40分"
 level: "intermediate"
-tags: ["data", "visualization", "dashboard", "matplotlib"]
-nonInteractiveMode: deferred
+tags: ["data", "marimo", "dashboard", "visualization"]
+nonInteractiveMode: incompatible
 ---
-# 🎓 Lesson 8-4: データ可視化とダッシュボード作成
+# 🎓 Lesson 8-4: Marimoノートブックで対話型分析
 
 ## 📍 このセッションでやること
 
-**Lesson 8-4: 可視化とダッシュボード** へようこそ！
+**Lesson 8-4: Marimoで対話型ダッシュボード** へようこそ！
 
 | 項目 | 内容 |
 |------|------|
-| ゴール | matplotlib / seaborn でグラフを作成し、ダッシュボードを構築する |
-| 所要時間 | 約35分 |
-| 使うスキル | data-analyst, 可視化ライブラリ |
-| 前提条件 | Lesson 8-1〜Lesson 8-3 完了、BigQuery接続済み |
+| ゴール | MarimoでBigQueryデータのリアクティブなダッシュボードを構築する |
+| 所要時間 | 約40分 |
+| 使うスキル | data-analyst, Marimo |
+| 前提条件 | Lesson 8-2・Lesson 8-3 完了、BigQuery接続済み |
 | 教材ページ | [Module 8: データ分析](https://ai-agent.camp/ja/course/module-8) を並行参照 |
 
 **このセッションの流れ:**
-1. 各種グラフの作成
-2. 複数グラフの組み合わせ
-3. ダッシュボードの完成とレポート出力
+1. Marimo環境のセットアップ
+2. BigQueryデータの読み込みと可視化
+3. フィルタ・グラフの動的更新
 
-セッション終了時には、分析レポートやダッシュボードが作成できるようになっています。
+セッション終了時には、対話型の分析ノートが作成できるようになっています。
 
 > **💡 ヒント**: AIの応答が途中で止まった場合は「続きを表示して」「止まってるよ」と入力すると再開します。これはCursorの仕様で、故障ではありません。
 
@@ -60,61 +60,14 @@ nonInteractiveMode: deferred
 
 ---
 
-## 🔧 Step 0: 環境準備（日本語フォント設定 & データ準備）
-
-グラフで日本語を正しく表示するため、最初にフォントを設定します。以下のコードをスクリプトの冒頭に追加してください：
-
-```python
-import matplotlib
-import matplotlib.pyplot as plt
-
-# 日本語フォント設定（OS を自動検出）
-import platform
-_system = platform.system()
-if _system == "Darwin":
-    matplotlib.rcParams['font.family'] = 'Hiragino Sans'
-elif _system == "Windows":
-    matplotlib.rcParams['font.family'] = 'MS Gothic'
-else:
-    matplotlib.rcParams['font.family'] = 'Noto Sans CJK JP'
-```
-
-### BigQuery に接続できない場合のフォールバック
-
-GCP認証がうまくいかない場合でも、サンプルデータを使ってレッスンを進められます。以下のようにローカルの DataFrame を作成してください：
-
-```python
-import pandas as pd
-
-# Shakespeare風サンプルデータ（BigQuery不要）
-sample_data = pd.DataFrame({
-    'corpus': ['hamlet', 'macbeth', 'othello', 'kinglear', 'tempest',
-               'juliuscaesar', 'romeoand', 'midsummer', 'merchantof', 'twelfthnight'],
-    'unique_words': [4828, 3896, 3885, 3766, 3309, 3032, 3000, 2930, 2892, 2780],
-    'total_words': [32446, 18314, 27602, 27619, 17780, 20876, 25689, 17121, 22152, 20890]
-})
-
-# 時系列サンプルデータ（GA4風）
-import numpy as np
-dates = pd.date_range('2021-01-01', periods=10, freq='D')
-sample_timeseries = pd.DataFrame({
-    'date': dates,
-    'event_count': np.random.randint(500, 2000, size=10)
-})
-```
-
-> **💡 ヒント**: BigQuery接続済みの方はそのままクエリを実行してください。接続できない方は上記サンプルデータで代替できます。
-
----
-
-## 🚀 Step 1: 基本的な棒グラフの作成
+## 🚀 Step 1: Marimoのインストールと起動
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 1: 基本的な棒グラフの作成",
+  "title": "🚀 Step 1: Marimoのインストールと起動",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -129,40 +82,30 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
-```text
-BigQueryのShakespeareデータセットを使って、
-作品別のユニーク単語数を横棒グラフで可視化してください。
+```
+Marimoの環境をセットアップしてください。
 
-クエリ:
-SELECT corpus, COUNT(DISTINCT word) as unique_words
-FROM bigquery-public-data.samples.shakespeare
-GROUP BY corpus
-ORDER BY unique_words DESC
-LIMIT 10
+1. Marimoがインストールされているか確認
+2. 必要なパッケージ（altair, pandas）も確認
+3. インストールされていなければインストール
 
-グラフの要件:
-- 横棒グラフ（barh）
-- タイトル: 「Shakespeare作品別のユニーク単語数」
-- X軸ラベル: 「ユニーク単語数」
-- 高解像度（dpi=150）で保存
-
-出力先: ~/ai-agent-camp/output/chart-4-4-bar.png
+インストール後、動作確認のためにバージョンを表示してください。
 ```
 
-**期待される結果**: 横棒グラフが生成され、ファイルに保存されます。
+**期待される結果**: Marimoと関連パッケージがインストールされ、バージョンが表示されます。
 
 ---
 
-## 🚀 Step 2: 時系列データの折れ線グラフ
+## 🚀 Step 2: 新しいMarimoノートブックの作成
 
-時系列トレンドを可視化します：
+GA4分析用のノートブックを作成します：
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 2: 時系列データの折れ線グラフ",
+  "title": "🚀 Step 2: 新しいMarimoノートブックの作成",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -177,36 +120,33 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
-```text
-GA4データの日別イベント数を折れ線グラフで可視化してください。
+```
+GA4データ分析用のMarimoノートブックを作成してください。
 
-期間: 2021-01-01 から 2021-01-10
+ファイル: ~/ai-agent-camp/notebooks/ga4_analysis_dashboard.py
 
-グラフの要件:
-- 折れ線グラフ（line）+ マーカー
-- X軸: 日付
-- Y軸: イベント数
-- グリッド線を追加
-- タイトル: 「日別イベント数推移」
-- 高解像度（dpi=150）で保存
+初期セルの内容:
+1. ライブラリのインポート（marimo, pandas, altair, bigquery）
+2. BigQueryクライアントの初期化
+3. タイトルとダッシュボードの説明
 
-出力先: ~/ai-agent-camp/output/chart-4-4-line.png
+Marimoを起動してブラウザで開く手順も教えてください。
 ```
 
-**期待される結果**: 時系列の折れ線グラフが生成されます。
+**期待される結果**: ノートブックファイルが作成され、起動コマンドが案内されます。
 
 ---
 
-## 🚀 Step 3: 分布のヒストグラム
+## 🚀 Step 3: インタラクティブなUIコンポーネントの追加
 
-データの分布を確認するヒストグラムを作成します：
+フィルタ用のUIコンポーネントを追加します：
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 3: 分布のヒストグラム",
+  "title": "🚀 Step 3: インタラクティブなUIコンポーネントの追加",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -221,39 +161,31 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
-```text
-Shakespeareデータセットの単語出現回数の分布を
-ヒストグラムで可視化してください。
+```
+Marimoノートブックにインタラクティブなフィルタを追加してください。
 
-条件:
-- 出現回数が0より大きく100未満の単語
-- ビン数: 50
+追加するUIコンポーネント:
+1. 日付範囲選択（開始日、終了日のテキストボックス）
+2. イベント種別ドロップダウン（ALL, view_item, add_to_cart, purchase）
+3. 表示件数スライダー（5〜50件）
 
-グラフの要件:
-- ヒストグラム
-- X軸: 「単語の出現回数」
-- Y軸: 「頻度」
-- タイトル: 「単語出現回数の分布」
-- 縦軸にグリッド線
-- 高解像度（dpi=150）で保存
-
-出力先: ~/ai-agent-camp/output/chart-4-4-hist.png
+各コンポーネントのコードを生成してください。
 ```
 
-**期待される結果**: 出現回数の分布を示すヒストグラムが生成されます。
+**期待される結果**: 各UIコンポーネントのMarimoコードが生成されます。
 
 ---
 
-## 🚀 Step 4: 散布図と相関分析
+## 🚀 Step 4: リアクティブなデータ取得
 
-2変数の関係を散布図で可視化します：
+UIコンポーネントの値に応じてデータを取得するセルを作成します：
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 4: 散布図と相関分析",
+  "title": "🚀 Step 4: リアクティブなデータ取得",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -268,35 +200,33 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
-```text
-Shakespeare作品の「ユニーク単語数」と「総単語数」の
-関係を散布図で可視化してください。
+```
+Marimoのキャッシュ機能を使って、
+選択した日付範囲のGA4データを取得するセルを作成してください。
 
-グラフの要件:
-- 散布図
-- X軸: ユニーク単語数
-- Y軸: 総単語数
-- 各点に作品名のラベルを追加
-- グリッド線
-- 高解像度（dpi=150）で保存
+要件:
+- @mo.cache デコレータでキャッシュを有効化
+- 日付範囲（date_start, date_end）をパラメータとして受け取る
+- 日別のイベント数、ユニークユーザー数を取得
+- 結果をDataFrameで返す
 
-出力先: ~/ai-agent-camp/output/chart-4-4-scatter.png
+コードを生成してください。
 ```
 
-**期待される結果**: 相関関係を示す散布図が生成されます。
+**期待される結果**: キャッシュ付きのデータ取得関数が生成されます。
 
 ---
 
-## 🚀 Step 5: ダッシュボードの作成
+## 🚀 Step 5: Altairでグラフを作成
 
-複数のグラフを1つの画像にまとめます：
+データを可視化するグラフを追加します：
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 5: ダッシュボードの作成",
+  "title": "🚀 Step 5: Altairでグラフを作成",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -311,27 +241,23 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
-```text
-Module 8で作成したグラフを組み合わせて、
-4分割のダッシュボードを作成してください。
+```
+Altairを使って以下のグラフを作成するMarimoセルを生成してください。
 
-配置:
-┌────────────────┬────────────────┐
-│  棒グラフ      │  折れ線グラフ  │
-│ (カテゴリ集計) │ (時系列トレンド)│
-├────────────────┼────────────────┤
-│  散布図        │  ヒストグラム  │
-│ (相関分析)     │ (分布)         │
-└────────────────┴────────────────┘
+1. 日別イベント数の折れ線グラフ
+   - X軸: 日付
+   - Y軸: イベント数
+   - ツールチップ: 日付、イベント数、ユーザー数
 
-サイズ: 16x12インチ
-全体タイトル: 「GA4 & Shakespeare データ分析ダッシュボード」
-高解像度（dpi=150）で保存
+2. イベント種別の棒グラフ
+   - X軸: イベント数
+   - Y軸: イベント名（降順）
+   - 色: 割合に応じたグラデーション
 
-出力先: ~/ai-agent-camp/output/dashboard-4-4.png
+各グラフをmo.ui.altair_chart()でラップしてください。
 ```
 
-**期待される結果**: 4つのグラフが配置されたダッシュボード画像が生成されます。
+**期待される結果**: インタラクティブなAltairグラフのコードが生成されます。
 
 ---
 
@@ -347,104 +273,84 @@ AskUserQuestion（AskQuestion）でトラブル内容を選んでもらい、押
     "id": "trouble",
     "prompt": "当てはまる内容を1つ選んでください",
     "options": [
-      {"id": "trouble_1", "label": "グラフが表示されない"},
-      {"id": "trouble_2", "label": "日本語が文字化けする"},
-      {"id": "trouble_3", "label": "メモリエラーが発生"},
-      {"id": "trouble_4", "label": "グラフの見た目が良くない"}
+      {"id": "trouble_1", "label": "Marimoが起動しない"},
+      {"id": "trouble_2", "label": "セルが更新されない（リアクティビティの問題）"},
+      {"id": "trouble_3", "label": "BigQueryクエリが遅い"},
+      {"id": "trouble_4", "label": "グラフが表示されない"}
     ]
   }]
 }
 ```
 
 
-### トラブル1: 「グラフが表示されない」
-**原因**: matplotlibのバックエンド設定
+### トラブル1: 「Marimoが起動しない」
+**原因**: インストールが不完全
 **解決プロンプト**:
-```text
-matplotlibのバックエンドを確認してください。
-ファイル保存用に 'Agg' バックエンドに切り替える方法を教えてください。
+```
+Marimoを再インストールしてください。
+uv add --upgrade marimo
+
+インストール後、marimo --version で確認してください。
 ```
 
-### トラブル2: 「日本語が文字化けする」
-**原因**: 日本語フォントが設定されていない
+### トラブル2: 「セルが更新されない（リアクティビティの問題）」
+**原因**: 変数名の重複
 **解決プロンプト**:
-```text
-matplotlibで日本語を正しく表示するための
-フォント設定方法を教えてください。
-macOS用の設定をお願いします。
+```
+Marimoの変数命名ルールを教えてください。
+セルごとに異なる接尾辞（_fetch, _prep, _dyn など）を
+使う方法を説明してください。
 ```
 
-### トラブル3: 「メモリエラーが発生」
-**原因**: データ量が多すぎる
+### トラブル3: 「BigQueryクエリが遅い」
+**原因**: キャッシュが効いていない
 **解決プロンプト**:
-```text
-大量のデータをプロットする際のメモリ最適化方法を教えてください。
-サンプリングや集計による対処法を説明してください。
+```
+Marimoの@mo.cacheデコレータの正しい使い方を教えてください。
+キャッシュをクリアする方法も教えてください。
 ```
 
-### トラブル4: 「グラフの見た目が良くない」
-**原因**: デフォルトのスタイル設定
+### トラブル4: 「グラフが表示されない」
+**原因**: Altairのエンコーディングエラー
 **解決プロンプト**:
-```text
-seabornでグラフのスタイルを改善する方法を教えてください。
-プレゼン向けの見やすいスタイル設定をお願いします。
+```
+Altairグラフが表示されないエラーを診断してください。
+データフレームの型とグラフのエンコーディングが
+一致しているか確認してください。
 ```
 
 ---
 
 ## ✅ チェックポイント
-- [ ] 基本的な棒グラフを作成できた
-- [ ] 時系列データを折れ線グラフで表現できた
-- [ ] ヒストグラムで分布を可視化できた
-- [ ] 散布図で2変数の関係を分析できた
-- [ ] 複数のグラフをダッシュボードにまとめられた
-- [ ] 高解像度（dpi=150以上）で保存できた
+- [ ] Marimoが起動できた
+- [ ] BigQueryクライアントが初期化できた
+- [ ] 日付入力フィールドが動作した
+- [ ] ドロップダウンフィルタが動作した
+- [ ] スライダーが動作した
+- [ ] キャッシュ機能（@mo.cache）が動作した
+- [ ] Altairグラフが動的に更新された
+- [ ] 複数のセルが連動して更新されることを確認した
 
 ---
 
-## 🛠️ トラブルシューティング
+## 📚 Marimoの重要な機能
 
-- グラフが表示されない
-- 日本語フォントが崩れる
-- メモリエラーが出る
+### 変数命名ルール
+| 目的 | 接尾辞 | 例 |
+|------|------|----|
+| データ取得 | `_fetch` | `df_daily_fetch` |
+| 前処理 | `_prep` | `df_events_prep` |
+| 動的フィルタ | `_dyn` | `chart_events_dyn` |
+| 統計計算 | `_calc` | `total_events_calc` |
 
-### グラフが表示されない
-matplotlib のバックエンドを確認し、必要なら `Agg` に切り替えて保存してください。
-
-### 日本語フォントが崩れる
-日本語フォント設定を追加し、フォント名の優先順位を調整してください。
-
-### メモリエラーが出る
-データをサンプリングするか、事前集計してから可視化してください。
-
-### seaborn と matplotlib の使い分け
-- **matplotlib**: 細かいカスタマイズが必要な場合や、ダッシュボードで複数グラフを `subplot` で配置する場合に最適
-- **seaborn**: 統計的な可視化（ヒートマップ、ペアプロット、箱ひげ図など）を少ないコードで綺麗に作りたい場合に最適。`sns.set_theme(style='whitegrid')` で見た目を一括改善できる
-- 両方を組み合わせることも可能。seaborn で描画し、matplotlib で軸ラベルやタイトルを調整するのが一般的なパターン
-
----
-
-## 📚 グラフタイプの選び方
-
-| グラフタイプ | 用途 | 例 |
-|-------------|------|-----|
-| 棒グラフ | カテゴリ間の比較 | 国別売上、部門別人数 |
-| 折れ線グラフ | 時系列トレンド | 日別売上推移 |
-| 散布図 | 2変数の関係 | 価格 vs 売上数 |
-| ヒストグラム | 分布の確認 | 年齢分布 |
-| 円グラフ | 構成比 | シェア率 |
-| ヒートマップ | 2次元データの密度 | 相関行列 |
-
----
-
-## 🎉 Module 8 完了！
-
-おめでとうございます！以下のスキルを習得しました：
-- BigQueryへの接続と認証
-- 探索的データ分析（EDA）の実行
-- Marimoでの対話型分析
-- 様々なグラフタイプの作成
-- ダッシュボードの構築
+### よく使うUIコンポーネント
+```python
+mo.ui.text(...)       # テキスト入力
+mo.ui.dropdown(...)   # ドロップダウン
+mo.ui.slider(...)     # スライダー
+mo.ui.table(...)      # テーブル表示
+mo.ui.altair_chart()  # グラフ表示
+```
 
 
 ---
@@ -454,7 +360,7 @@ matplotlib のバックエンドを確認し、必要なら `Agg` に切り替�
 このレッスンの成果物はターミナル出力です。
 
 ### 期待される出力例
-```text
+```
 ┌─────────────────────────────────────┐
 │  コマンド実行結果                      │
 │  ステータス: ✅ 成功                   │
@@ -469,7 +375,7 @@ matplotlib のバックエンドを確認し、必要なら `Agg` に切り替�
 ## ✅ 完了チェック
 以下をCursorのチャットに貼り付けて、完了状況を確認してください:
 
-```text
+```
 # 完了確認: output/ フォルダに期待される出力ファイルが生成されているか確認してください。
 ```
 
@@ -492,7 +398,7 @@ AskUserQuestion（AskQuestion）で選べます。
     "prompt": "次に進む操作を選んでください",
     "options": [
       {"id": "next_auto", "label": "次のセクションを開始（/next_lesson）"},
-      {"id": "next_window", "label": "新しいウィンドウで開始（/start-9-1）"},
+      {"id": "next_window", "label": "新しいウィンドウで開始（/start-8-5）"},
       {"id": "finish", "label": "ここで終了する"}
     ]
   }]
@@ -501,5 +407,5 @@ AskUserQuestion（AskQuestion）で選べます。
 
 **選択後の案内（例）**:
 - next_auto → /next_lesson
-- next_window → 新しいウィンドウで /start-9-1
+- next_window → 新しいウィンドウで /start-8-5
 - finish → 終了

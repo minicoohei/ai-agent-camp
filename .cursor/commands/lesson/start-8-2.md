@@ -1,32 +1,33 @@
 ---
 description: "Lesson command"
 chapter: "courses/aiagent/lesson03-core/module08-data-analysis"
-prerequisites: ["start-8-1"]
-duration: "約30分"
+duration: "約25分"
+prerequisites: ["start-0-3"]
 level: "intermediate"
-tags: ["data", "bigquery", "eda", "analysis"]
-nonInteractiveMode: deferred
+tags: ["data", "bigquery", "gcp", "authentication"]
+nonInteractiveMode: incompatible
 ---
-# 🎓 Lesson 8-2: EDA（探索的データ分析）の実行
+# 🎓 Lesson 8-2: BigQuery接続と認証設定
 
 ## 📍 このセッションでやること
 
-**Lesson 8-2: BigQueryでEDA** へようこそ！
+**Lesson 8-2: BigQuery接続と認証設定** へようこそ！
 
 | 項目 | 内容 |
 |------|------|
-| ゴール | GA4サンプルデータで探索的データ分析（EDA）を行い、基本統計・欠損値・分布を把握する |
-| 所要時間 | 約30分 |
-| 使うスキル | data-analyst, BigQuery |
-| 前提条件 | Lesson 8-1 完了、BigQuery接続済み |
+| ゴール | GCP認証を設定し、BigQueryに接続して公開データセットにアクセスする |
+| 所要時間 | 約25分 |
+| 使うスキル | bigquery-auth, gcloud CLI |
+| 前提条件 | Google Cloud プロジェクトへのアクセス権限、Python 3.8以上、gcloud CLI インストール済み |
 | 教材ページ | [Module 8: データ分析](https://ai-agent.camp/ja/course/module-8) を並行参照 |
 
 **このセッションの流れ:**
-1. データセットの概要把握
-2. 基本統計量・欠損値の確認
-3. 分布の可視化
+1. GCP認証の確認
+2. 認証の実行（未設定の場合）
+3. BigQuery接続テスト
+4. 公開データセットへのアクセス
 
-セッション終了時には、BigQueryデータの探索ができるようになっています。
+セッション終了時には、BigQueryでクエリを実行できる状態になっています。
 
 > **💡 ヒント**: AIの応答が途中で止まった場合は「続きを表示して」「止まってるよ」と入力すると再開します。これはCursorの仕様で、故障ではありません。
 
@@ -60,14 +61,14 @@ nonInteractiveMode: deferred
 
 ---
 
-## 🚀 Step 1: テーブルスキーマの確認
+## 🚀 Step 1: GCP認証の確認
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 1: テーブルスキーマの確認",
+  "title": "🚀 Step 1: GCP認証の確認",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -82,34 +83,32 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
-```text
-BigQuery公開データセットのGA4テーブル構造を確認してください。
+```
+GCP（Google Cloud Platform）の認証状態を確認してください。
 
-テーブル: bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210101
+確認項目:
+1. gcloud CLI がインストールされているか
+2. 現在の認証アカウント
+3. 現在のプロジェクトID
+4. Application Default Credentials (ADC) の状態
 
-表示する情報:
-- テーブルの行数
-- カラム数
-- 各カラムの名前、データ型、説明
-
-主要なカラム（event_timestamp, event_name, user_pseudo_id,
-geo.country, device.browser, ecommerce）について詳しく説明してください。
+問題があれば、解決方法も教えてください。
 ```
 
-**期待される結果**: テーブルのスキーマ情報が整理されて表示されます。
+**期待される結果**: 認証状態が表示され、必要に応じて設定手順が案内されます。
 
 ---
 
-## 🚀 Step 2: 基本統計量の計算
+## 🚀 Step 2: 認証の実行（未設定の場合）
 
-データの基本統計量を算出します：
+認証が未設定の場合は、以下のプロンプトで設定を行います：
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 2: 基本統計量の計算",
+  "title": "🚀 Step 2: 認証の実行（未設定の場合）",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -124,35 +123,31 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
-```text
-GA4サンプルデータの基本統計量を計算してください。
+```
+BigQueryにアクセスするための認証を設定してください。
 
-期間: 2021-01-01 から 2021-01-03
+実行する認証:
+1. gcloud auth login（メイン認証）
+2. gcloud auth application-default login（Python SDK用）
 
-計算する統計:
-- 総イベント数
-- ユニークユーザー数
-- セッション数
-- 最も一般的なイベント
-- 最初と最後のイベント時刻
-
-結果をわかりやすく表示してください。
+それぞれのコマンドの実行と、
+成功したかどうかの確認をお願いします。
 ```
 
-**期待される結果**: 基本統計量がテーブル形式で表示されます。
+**期待される結果**: ブラウザが開き、Googleアカウントでの認証が完了します。
 
 ---
 
-## 🚀 Step 3: 欠損値の確認
+## 🚀 Step 3: BigQuery接続テスト
 
-データ品質をチェックするために欠損値を確認します：
+認証完了後、BigQueryへの接続をテストします：
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 3: 欠損値の確認",
+  "title": "🚀 Step 3: BigQuery接続テスト",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -167,36 +162,34 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
-```text
-GA4データの欠損値を確認してください。
+```
+BigQueryへの接続テストを実行してください。
 
-対象日: 2021-01-01
+テスト内容:
+1. BigQuery Pythonクライアントの初期化
+2. 現在のプロジェクトIDの取得
+3. シンプルなテストクエリの実行
 
-確認するカラム:
-- user_pseudo_id
-- event_name
-- geo.country
-- device.browser
-- ecommerce.purchase_revenue
-
-各カラムの欠損数と欠損率を計算し、
-データ品質について考察してください。
+テストクエリ:
+SELECT CURRENT_TIMESTAMP() as current_time,
+       @@project_id as project_id,
+       "接続成功" as status
 ```
 
-**期待される結果**: 各カラムの欠損率と、データ品質に関する考察が表示されます。
+**期待される結果**: 接続成功のメッセージとプロジェクトIDが表示されます。
 
 ---
 
-## 🚀 Step 4: カテゴリカルデータの分布確認
+## 🚀 Step 4: 公開データセットへのアクセス
 
-イベントや地域の分布を確認します：
+Google公開データセット（GA4 Eコマースサンプル）にアクセスします：
 
 AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
 
 **AskQuestionの設定例:**
 ```json
 {
-  "title": "🚀 Step 4: カテゴリカルデータの分布確認",
+  "title": "🚀 Step 4: 公開データセットへのアクセス",
   "questions": [{
     "id": "step_action",
     "prompt": "このステップをどうしますか？",
@@ -211,65 +204,20 @@ AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / 
 
 **選択後の案内（例）**:
 入力内容:
-```text
-GA4データのカテゴリカル変数の分布を分析してください。
+```
+BigQuery公開データセット（GA4 Eコマースサンプル）に
+アクセスできるか確認してください。
 
-1. イベント種別の分布（TOP 15）
-   - イベント名、件数、ユニークユーザー数、割合
+テストクエリ:
+SELECT
+    COUNT(*) as event_count,
+    COUNT(DISTINCT user_pseudo_id) as unique_users
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210101`
 
-2. 国別ユーザー分布（TOP 10）
-   - 国名、イベント数、ユニークユーザー数、平均売上
-
-3. ブラウザ種別の使用状況（TOP 10）
-   - ブラウザ名、イベント数、割合
-
-各分析結果をテーブル形式で表示してください。
+結果を表示してください。
 ```
 
-**期待される結果**: 各カテゴリの分布が整理されたテーブルで表示されます。
-
----
-
-## 🚀 Step 5: 時系列分析
-
-日別・時間別のトレンドを分析します：
-
-AskUserQuestion（AskQuestion）で「このまま進める / 例だけ確認 / スキップ」を選べます。
-
-**AskQuestionの設定例:**
-```json
-{
-  "title": "🚀 Step 5: 時系列分析",
-  "questions": [{
-    "id": "step_action",
-    "prompt": "このステップをどうしますか？",
-    "options": [
-      {"id": "practice", "label": "このまま進める"},
-      {"id": "review", "label": "例だけ確認する"},
-      {"id": "skip", "label": "スキップする"}
-    ]
-  }]
-}
-```
-
-**選択後の案内（例）**:
-入力内容:
-```text
-GA4データの時系列分析を行ってください。
-
-期間: 2021-01-01 から 2021-01-10
-
-分析内容:
-1. 日別集計
-   - 日付、総イベント数、ユニークユーザー数、セッション数、売上
-
-2. 時間帯別の傾向
-   - 時間帯（0-23時）ごとのイベント数とユーザー数
-
-結果を表示し、トレンドについて考察してください。
-```
-
-**期待される結果**: 時系列データと傾向の考察が表示されます。
+**期待される結果**: GA4サンプルデータセットからイベント数とユーザー数が表示されます。
 
 ---
 
@@ -285,90 +233,80 @@ AskUserQuestion（AskQuestion）でトラブル内容を選んでもらい、押
     "id": "trouble",
     "prompt": "当てはまる内容を1つ選んでください",
     "options": [
-      {"id": "trouble_1", "label": "クエリがタイムアウトする"},
-      {"id": "trouble_2", "label": "Quota exceeded エラー"},
-      {"id": "trouble_3", "label": "NULLの扱い方がわからない"},
-      {"id": "trouble_4", "label": "ネストされたカラムにアクセスできない"}
+      {"id": "trouble_1", "label": "gcloud: command not found"},
+      {"id": "trouble_2", "label": "File xxx was not found"},
+      {"id": "trouble_3", "label": "403 Forbidden / Permission denied"},
+      {"id": "trouble_4", "label": "Reauthentication needed"}
     ]
   }]
 }
 ```
 
 
-### トラブル1: 「クエリがタイムアウトする」
-**原因**: データ量が大きすぎる
+### トラブル1: 「gcloud: command not found」
+**原因**: gcloud CLIがインストールされていない
 **解決プロンプト**:
-```text
-クエリのパフォーマンスを改善してください。
-以下の方法を検討:
-- 日付範囲を絞る
-- LIMIT句を追加
-- サンプリングを使用
+```
+gcloud CLI（Google Cloud SDK）のインストール方法を教えてください。
+macOSでの手順をお願いします。
 ```
 
-### トラブル2: 「Quota exceeded エラー」
-**原因**: BigQueryのクォータを超過
+### トラブル2: 「File xxx was not found」
+**原因**: 環境変数 GOOGLE_APPLICATION_CREDENTIALS が無効なパスを指している
 **解決プロンプト**:
-```text
-BigQueryのクォータエラーが発生しました。
-クエリコストを抑える方法を教えてください。
-また、現在のクォータ使用状況を確認する方法も教えてください。
+```
+GOOGLE_APPLICATION_CREDENTIALS 環境変数を確認してください。
+無効な値が設定されている場合は、クリアする方法を教えてください。
 ```
 
-### トラブル3: 「NULLの扱い方がわからない」
-**原因**: NULL値の集計方法が不明
+### トラブル3: 「403 Forbidden / Permission denied」
+**原因**: BigQueryの権限がない
 **解決プロンプト**:
-```text
-BigQueryでNULL値を扱う方法を教えてください。
-- COUNTIF でNULLをカウント
-- COALESCE でNULLを置換
-- NULLIF でNULLに変換
+```
+BigQueryにアクセスするために必要なIAM権限を教えてください。
+また、現在のアカウントに設定されている権限を確認する方法も教えてください。
 ```
 
-### トラブル4: 「ネストされたカラムにアクセスできない」
-**原因**: STRUCT型やARRAY型の構文がわからない
+### トラブル4: 「Reauthentication needed」
+**原因**: 認証トークンの期限切れ
 **解決プロンプト**:
-```text
-BigQueryのネストされたカラム（STRUCT型）への
-アクセス方法を教えてください。
-例: geo.country, device.browser, ecommerce.purchase_revenue
+```
+BigQueryの認証トークンが期限切れになっています。
+再認証を実行してください。
+```
+
+### ADC認証のリセット
+`GOOGLE_APPLICATION_CREDENTIALS` が古いパスを指している場合:
+```bash
+unset GOOGLE_APPLICATION_CREDENTIALS
+gcloud auth application-default login
 ```
 
 ---
 
 ## ✅ チェックポイント
-- [ ] テーブルスキーマを確認できた
-- [ ] 基本統計量を算出できた
-- [ ] 欠損値を確認できた
-- [ ] カテゴリカルデータの分布を確認できた
-- [ ] 時系列データを分析できた
-- [ ] eコマースデータの特徴を理解できた
+- [ ] gcloud CLI がインストールされている
+- [ ] gcloud auth login で認証が完了した
+- [ ] gcloud auth application-default login で ADC が設定された
+- [ ] BigQueryクライアントが初期化できた
+- [ ] テストクエリが実行できた
+- [ ] 公開データセット（GA4 Sample）にアクセスできた
 
 ---
 
-## 📚 EDAでよく使うパターン
+## 📚 補足: マルチプロジェクト環境
 
-### 分布の確認
-```sql
-SELECT column_name, COUNT(*) as count
-FROM table
-GROUP BY column_name
-ORDER BY count DESC
+複数のGCPプロジェクトを使い分ける場合：
+
 ```
+複数のGCPプロジェクトを管理するための
+gcloud設定プロファイルの作成方法を教えてください。
 
-### 時系列トレンド
-```sql
-SELECT DATE(timestamp) as date, COUNT(*) as count
-FROM table
-GROUP BY date
-ORDER BY date
-```
+例:
+- project-a: 開発環境
+- project-b: 本番環境
 
-### 相関分析の準備
-```sql
-SELECT column_a, column_b, COUNT(*) as count
-FROM table
-GROUP BY column_a, column_b
+プロファイルの切り替え方法も教えてください。
 ```
 
 
@@ -379,7 +317,7 @@ GROUP BY column_a, column_b
 このレッスンの成果物はターミナル出力です。
 
 ### 期待される出力例
-```text
+```
 ┌─────────────────────────────────────┐
 │  コマンド実行結果                      │
 │  ステータス: ✅ 成功                   │
@@ -394,7 +332,7 @@ GROUP BY column_a, column_b
 ## ✅ 完了チェック
 以下をCursorのチャットに貼り付けて、完了状況を確認してください:
 
-```text
+```
 # 完了確認: output/ フォルダに期待される出力ファイルが生成されているか確認してください。
 ```
 

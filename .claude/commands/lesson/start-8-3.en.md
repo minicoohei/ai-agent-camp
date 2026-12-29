@@ -1,32 +1,32 @@
 ---
 description: "Lesson command"
 chapter: "courses/aiagent/lesson03-core/module08-data-analysis"
-prerequisites: ["start-8-1", "start-8-2"]
-duration: "~40 min"
+prerequisites: ["start-8-2"]
+duration: "~30 min"
 level: "intermediate"
-tags: ["data", "marimo", "dashboard", "visualization"]
+tags: ["data", "bigquery", "eda", "analysis"]
 nonInteractiveMode: deferred
 ---
-# 🎓 Lesson 8-3: Interactive Analysis with Marimo Notebooks
+# 🎓 Lesson 8-3: Running EDA (Exploratory Data Analysis)
 
 ## 📍 What You'll Do
 
-**Lesson 8-3: Interactive Dashboard with Marimo** !
+**Lesson 8-3: EDA with BigQuery** !
 
 | Item | Details |
 |------|------|
-| Goal | Build a reactive dashboard for BigQuery data with Marimo |
-| Duration | ~40 min |
-| Skills used | data-analyst, Marimo |
-| Prerequisites | Lesson 8-1 and 8-2 completed, BigQuery connected |
+| Goal | Perform EDA on GA4 sample data to understand basic statistics, missing values, and distributions |
+| Duration | ~30 min |
+| Skills used | data-analyst, BigQuery |
+| Prerequisites | Lesson 8-2 completed, BigQuery connected |
 | Course page | [Module 8: Data Analysis](https://ai-agent.camp/en/course/module-8) alongside this lesson |
 
 **Session flow:**
-1. Set up the Marimo environment
-2. Load and visualize BigQuery data
-3. Dynamic filter and chart updates
+1. Understand the dataset overview
+2. Check basic statistics and missing values
+3. Visualize distributions
 
-By the end of this session, you will be able to create interactive analysis notebooks.
+By the end of this session, you will be able to explore BigQuery data.
 
 > **💡 Hint**: If the AI response stops midway, type "please continue" or "keep going" to resume. This is a Cursor behavior, not a malfunction.
 
@@ -60,14 +60,14 @@ Let's first check that everything is ready.
 
 ---
 
-## 🚀 Step 1: Install and Launch Marimo
+## 🚀 Step 1: Verify Table Schema
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 1: Install and Launch Marimo",
+  "title": "🚀 Step 1: Verify Table Schema",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -82,30 +82,34 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
+```text
+Please check the GA4 table structure in the BigQuery public dataset.
+
+Table: bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210101
+
+Information to display:
+- Number of rows in the table
+- Number of columns
+- Name, data type, and description of each column
+
+Please explain the key columns (event_timestamp, event_name, user_pseudo_id,
+geo.country, device.browser, ecommerce) in detail.
 ```
-Please set up the Marimo environment.
 
-1. Check if Marimo is installed
-2. Also check required packages (altair, pandas)
-3. Install if not already installed
-
-After installation, display the version to verify it works.
-```
-
-**Expected result:** Marimo and related packages are installed and version is displayed.
+**Expected result:** Table schema information is organized and displayed.
 
 ---
 
-## 🚀 Step 2: Create a New Marimo Notebook
+## 🚀 Step 2: Calculate Basic Statistics
 
-Create a notebook for GA4 analysis:
+Calculate basic statistics of the data:
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 2: Create a New Marimo Notebook",
+  "title": "🚀 Step 2: Calculate Basic Statistics",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -120,33 +124,35 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
+```text
+Please calculate basic statistics for the GA4 sample data.
+
+Period: 2021-01-01 to 2021-01-03
+
+Statistics to calculate:
+- Total number of events
+- Number of unique users
+- Number of sessions
+- Most common events
+- First and last event timestamps
+
+Please display the results clearly.
 ```
-Please create a Marimo notebook for GA4 data analysis.
 
-File: ~/ai-agent-camp/notebooks/ga4_analysis_dashboard.py
-
-Initial cell contents:
-1. Import libraries (marimo, pandas, altair, bigquery)
-2. Initialize BigQuery client
-3. Title and dashboard description
-
-Please also show me how to launch Marimo and open it in the browser.
-```
-
-**Expected result:** The notebook file is created and the startup command is provided.
+**Expected result:** Basic statistics are displayed in table format.
 
 ---
 
-## 🚀 Step 3: Add Interactive UI Components
+## 🚀 Step 3: Check Missing Values
 
-Add UI components for filtering:
+Check for missing values to verify data quality:
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 3: Add Interactive UI Components",
+  "title": "🚀 Step 3: Check Missing Values",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -161,31 +167,36 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
+```text
+Please check for missing values in the GA4 data.
+
+Target date: 2021-01-01
+
+Columns to check:
+- user_pseudo_id
+- event_name
+- geo.country
+- device.browser
+- ecommerce.purchase_revenue
+
+Please calculate the missing count and missing rate for each column,
+and provide insights on data quality.
 ```
-Please add interactive filters to the Marimo notebook.
 
-UI components to add:
-1. Date range selection (start date, end date text boxes)
-2. Event type dropdown (ALL, view_item, add_to_cart, purchase)
-3. Display count slider (5-50 items)
-
-Please generate the code for each component.
-```
-
-**Expected result:** Marimo code for each UI component is generated.
+**Expected result:** The missing rate for each column and data quality considerations are displayed.
 
 ---
 
-## 🚀 Step 4: Reactive Data Fetching
+## 🚀 Step 4: Check Categorical Data Distribution
 
-Create cells that fetch data based on UI component values:
+Check the distribution of events and regions:
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 4: Reactive Data Fetching",
+  "title": "🚀 Step 4: Check Categorical Data Distribution",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -200,33 +211,35 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
+```text
+Please analyze the distribution of categorical variables in the GA4 data.
+
+1. Event type distribution (TOP 15)
+   - Event name, count, unique users, percentage
+
+2. User distribution by country (TOP 10)
+   - Country name, event count, unique users, average revenue
+
+3. Browser usage breakdown (TOP 10)
+   - Browser name, event count, percentage
+
+Please display each analysis result in table format.
 ```
-Please create a cell that uses Marimo's cache feature
-to fetch GA4 data for the selected date range.
 
-Requirements:
-- Enable caching with @mo.cache decorator
-- Accept date range (date_start, date_end) as parameters
-- Get daily event count and unique user count
-- Return results as DataFrame
-
-Please generate the code.
-```
-
-**Expected result:** A data retrieval function with caching is generated.
+**Expected result:** The distribution of each category is displayed in an organized table.
 
 ---
 
-## 🚀 Step 5: Create Charts with Altair
+## 🚀 Step 5: Time Series Analysis
 
-Add charts to visualize data:
+Analyze daily and hourly trends:
 
 Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **AskQuestion configuration:**
 ```json
 {
-  "title": "🚀 Step 5: Create Charts with Altair",
+  "title": "🚀 Step 5: Time Series Analysis",
   "questions": [{
     "id": "step_action",
     "prompt": "What would you like to do with this step?",
@@ -241,23 +254,22 @@ Use AskQuestion to choose "Proceed / Just review the example / Skip".
 
 **Guidance after selection:**
 Input:
+```text
+Please perform a time series analysis on the GA4 data.
+
+Period: 2021-01-01 to 2021-01-10
+
+Analysis contents:
+1. Daily aggregation
+   - Date, total events, unique users, sessions, revenue
+
+2. Hourly trends
+   - Event count and user count per time slot (0-23h)
+
+Please display the results and provide insights on trends.
 ```
-Please generate Marimo cells that create the following charts with Altair.
 
-1. Daily event count line chart
-   - X-axis: Date
-   - Y-axis: Event count
-   - Tooltip: Date, event count, user count
-
-2. Event type bar chart
-   - X-axis: Event count
-   - Y-axis: Event name (descending)
-   - Color: Gradient based on percentage
-
-Please wrap each chart with mo.ui.altair_chart().
-```
-
-**Expected result:** Interactive Altair chart code is generated.
+**Expected result:** Time series data and trend analysis are displayed.
 
 ---
 
@@ -273,83 +285,90 @@ Use AskQuestion to select the issue, then follow the guidance.
     "id": "trouble",
     "prompt": "Select the issue that applies",
     "options": [
-      {"id": "trouble_1", "label": "Marimo won't start"},
-      {"id": "trouble_2", "label": "Cells not updating (reactivity issue)"},
-      {"id": "trouble_3", "label": "BigQuery query is slow"},
-      {"id": "trouble_4", "label": "Charts not displaying"}
+      {"id": "trouble_1", "label": "Query times out"},
+      {"id": "trouble_2", "label": "Quota exceeded error"},
+      {"id": "trouble_3", "label": "Don't know how to handle NULL"},
+      {"id": "trouble_4", "label": "Cannot access nested columns"}
     ]
   }]
 }
 ```
 
 
-### Issue 1: "Marimo won't start"
-**Cause:** Incomplete installation
+### Issue 1: "Query times out"
+**Cause:** Data volume is too large
 **Solution prompt:**
-```
-Please reinstall Marimo.
-uv add --upgrade marimo
-
-After installation, verify with marimo --version.
-```
-
-### Issue 2: "Cells don't update (reactivity issue)"
-**Cause:** Duplicate variable names
-**Solution prompt:**
-```
-Please explain Marimo's variable naming rules.
-Please describe how to use different suffixes per cell
-(_fetch, _prep, _dyn, etc.).
+```text
+Please improve query performance.
+Consider the following methods:
+- Narrow the date range
+- Add a LIMIT clause
+- Use sampling
 ```
 
-### Issue 3: "BigQuery query is slow"
-**Cause:** Cache is not working
+### Issue 2: "Quota exceeded error"
+**Cause:** BigQuery quota exceeded
 **Solution prompt:**
-```
-Please show me the correct way to use Marimo's @mo.cache decorator.
-Also, please show me how to clear the cache.
+```text
+A BigQuery quota error occurred.
+Please show me how to reduce query costs.
+Also, please show me how to check current quota usage.
 ```
 
-### Issue 4: "Charts don't display"
-**Cause:** Altair encoding error
+### Issue 3: "Don't know how to handle NULLs"
+**Cause:** Unknown how to aggregate NULL values
 **Solution prompt:**
+```text
+Please show me how to handle NULL values in BigQuery.
+- Count NULLs with COUNTIF
+- Replace NULLs with COALESCE
+- Convert to NULL with NULLIF
 ```
-Please diagnose the error where Altair charts are not displaying.
-Please check if the DataFrame types and chart encoding
-are consistent.
+
+### Issue 4: "Cannot access nested columns"
+**Cause:** Don't know STRUCT/ARRAY type syntax
+**Solution prompt:**
+```text
+Please show me how to access nested columns (STRUCT type)
+in BigQuery.
+Example: geo.country, device.browser, ecommerce.purchase_revenue
 ```
 
 ---
 
 ## ✅ Checkpoint
-- [ ] Marimo launched successfully
-- [ ] BigQuery client initialized
-- [ ] Date input field works
-- [ ] Dropdown filter works
-- [ ] Slider works
-- [ ] Cache function (@mo.cache) works
-- [ ] Altair charts update dynamically
-- [ ] Verified that multiple cells update in coordination
+- [ ] Verified table schema
+- [ ] Calculated basic statistics
+- [ ] Checked missing values
+- [ ] Checked categorical data distribution
+- [ ] Analyzed time series data
+- [ ] Understood e-commerce data characteristics
 
 ---
 
-## 📚 Important Marimo Features
+## 📚 Common EDA Patterns
 
-### Variable Naming Rules
-| Purpose | Suffix | Example |
-|------|------|----|
-| Data fetch | `_fetch` | `df_daily_fetch` |
-| Preprocessing | `_prep` | `df_events_prep` |
-| Dynamic filter | `_dyn` | `chart_events_dyn` |
-| Statistical calc | `_calc` | `total_events_calc` |
+### Check Distribution
+```sql
+SELECT column_name, COUNT(*) as count
+FROM table
+GROUP BY column_name
+ORDER BY count DESC
+```
 
-### Commonly Used UI Components
-```python
-mo.ui.text(...)       # Text input
-mo.ui.dropdown(...)   # Dropdown
-mo.ui.slider(...)     # Slider
-mo.ui.table(...)      # Table display
-mo.ui.altair_chart()  # Chart display
+### Time Series Trends
+```sql
+SELECT DATE(timestamp) as date, COUNT(*) as count
+FROM table
+GROUP BY date
+ORDER BY date
+```
+
+### Preparation for Correlation Analysis
+```sql
+SELECT column_a, column_b, COUNT(*) as count
+FROM table
+GROUP BY column_a, column_b
 ```
 
 
@@ -360,7 +379,7 @@ mo.ui.altair_chart()  # Chart display
 The deliverables for this lesson are terminal outputs.
 
 ### Expected Output Example
-```
+```text
 ┌─────────────────────────────────────┐
 │  Command execution result               │
 │  Status: ✅ Success                      │
@@ -375,7 +394,7 @@ The deliverables for this lesson are terminal outputs.
 ## ✅ Completion Check
 Paste the following into chat to verify completion:
 
-```
+```text
 # Completion check: Please verify that the expected output files have been generated in the output/ folder.
 ```
 

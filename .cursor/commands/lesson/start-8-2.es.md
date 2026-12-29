@@ -1,32 +1,33 @@
 ---
 description: "Lesson command"
 chapter: "courses/aiagent/lesson03-core/module08-data-analysis"
-prerequisites: ["start-8-1"]
-duration: "~30 min"
+duration: "~25 min"
+prerequisites: ["start-0-3"]
 level: "intermediate"
-tags: ["data", "bigquery", "eda", "analysis"]
-nonInteractiveMode: deferred
+tags: ["data", "bigquery", "gcp", "authentication"]
+nonInteractiveMode: incompatible
 ---
-# 🎓 Lesson 8-2: Ejecucion de EDA (Analisis exploratorio de datos)
+# 🎓 Lesson 8-2: Conexion y autenticacion de BigQuery
 
 ## 📍 Lo que hara en esta sesion
 
-**Lesson 8-2: EDA con BigQuery** !
+**Lesson 8-2: Conexion y configuracion de autenticacion de BigQuery** !
 
 | Elemento | Contenido |
 |------|------|
-| Objetivo | Realizar EDA en datos de muestra de GA4 para comprender estadisticas basicas, valores faltantes y distribuciones |
-| Duracion | ~30 min |
-| Habilidades utilizadas | data-analyst, BigQuery |
-| Requisitos previos | Lesson 8-1 completada, BigQuery conectado |
+| Objetivo | Configurar la autenticacion de GCP, conectar a BigQuery y acceder a conjuntos de datos publicos |
+| Duracion | ~25 min |
+| Habilidades utilizadas | bigquery-auth, gcloud CLI |
+| Requisitos previos | Acceso a un proyecto de Google Cloud, Python 3.8+, gcloud CLI instalado |
 | Pagina del curso | [Module 8: Analisis de datos](https://ai-agent.camp/es/course/module-8) como referencia paralela |
 
 **Flujo de la sesion:**
-1. Comprender la vision general del conjunto de datos
-2. Verificar estadisticas basicas y valores faltantes
-3. Visualizar distribuciones
+1. Verificar la autenticacion de GCP
+2. Ejecutar la autenticacion (si no esta configurada)
+3. Prueba de conexion a BigQuery
+4. Acceder a conjuntos de datos publicos
 
-Al final de esta sesion, podra explorar datos de BigQuery.
+Al final de esta sesion, podra ejecutar consultas en BigQuery.
 
 > **💡 Consejo**: Si la respuesta de la IA se detiene a mitad de camino, escriba "por favor continue" o "siga adelante" para reanudar. Este es un comportamiento de Cursor, no un mal funcionamiento.
 
@@ -60,14 +61,14 @@ Primero verifiquemos que todo este listo.
 
 ---
 
-## 🚀 Step 1: Verify Table Schema
+## 🚀 Step 1: Verify GCP Authentication
 
 Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Configuracion de AskQuestion:**
 ```json
 {
-  "title": "🚀 Step 1: Verify Table Schema",
+  "title": "🚀 Step 1: Verify GCP Authentication",
   "questions": [{
     "id": "step_action",
     "prompt": "Que desea hacer con este paso?",
@@ -82,34 +83,32 @@ Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Indicaciones tras la seleccion:**
 Entrada:
-```text
-Por favor, verifique la estructura de la tabla GA4 en el conjunto de datos público de BigQuery.
+```
+Por favor, verifique el estado de autenticación de GCP (Google Cloud Platform).
 
-Tabla: bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210101
+Elementos a verificar:
+1. Si gcloud CLI está instalado
+2. Cuenta de autenticación actual
+3. ID del proyecto actual
+4. Estado de Application Default Credentials (ADC)
 
-Información a mostrar:
-- Número de filas en la tabla
-- Número de columnas
-- Nombre, tipo de dato y descripción de cada columna
-
-Explique en detalle las columnas principales (event_timestamp, event_name, user_pseudo_id,
-geo.country, device.browser, ecommerce).
+Si hay problemas, proporcione las soluciones.
 ```
 
-**Resultado esperado:** La informacion del esquema de la tabla se organiza y muestra.
+**Resultado esperado:** Se muestra el estado de autenticacion y se proporcionan los pasos de configuracion segun sea necesario.
 
 ---
 
-## 🚀 Step 2: Calculate Basic Statistics
+## 🚀 Step 2: Run Authentication (If Not Configured)
 
-Calcule las estadisticas basicas de los datos:
+Si la autenticacion no esta configurada, configurela con el siguiente prompt:
 
 Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Configuracion de AskQuestion:**
 ```json
 {
-  "title": "🚀 Step 2: Calculate Basic Statistics",
+  "title": "🚀 Step 2: Run Authentication (If Not Configured)",
   "questions": [{
     "id": "step_action",
     "prompt": "Que desea hacer con este paso?",
@@ -124,35 +123,31 @@ Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Indicaciones tras la seleccion:**
 Entrada:
-```text
-Por favor, calcule las estadísticas básicas de los datos de muestra de GA4.
+```
+Por favor, configure la autenticación para acceder a BigQuery.
 
-Período: 2021-01-01 a 2021-01-03
+Autenticación a ejecutar:
+1. gcloud auth login (autenticación principal)
+2. gcloud auth application-default login (para Python SDK)
 
-Estadísticas a calcular:
-- Número total de eventos
-- Número de usuarios únicos
-- Número de sesiones
-- Eventos más comunes
-- Marcas de tiempo del primer y último evento
-
-Por favor, muestre los resultados de forma clara.
+Por favor, ejecute cada comando y
+confirme si fueron exitosos.
 ```
 
-**Resultado esperado:** Las estadisticas basicas se muestran en formato de tabla.
+**Resultado esperado:** Se abre el navegador y se completa la autenticacion con su cuenta de Google.
 
 ---
 
-## 🚀 Step 3: Check Missing Values
+## 🚀 Step 3: BigQuery Connection Test
 
-Verifique los valores faltantes para comprobar la calidad de los datos:
+Despues de completar la autenticacion, pruebe la conexion a BigQuery:
 
 Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Configuracion de AskQuestion:**
 ```json
 {
-  "title": "🚀 Step 3: Check Missing Values",
+  "title": "🚀 Step 3: BigQuery Connection Test",
   "questions": [{
     "id": "step_action",
     "prompt": "Que desea hacer con este paso?",
@@ -167,36 +162,34 @@ Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Indicaciones tras la seleccion:**
 Entrada:
-```text
-Por favor, verifique los valores faltantes en los datos de GA4.
+```
+Por favor, ejecute una prueba de conexión a BigQuery.
 
-Fecha objetivo: 2021-01-01
+Contenido de la prueba:
+1. Inicializar el cliente Python de BigQuery
+2. Obtener el ID del proyecto actual
+3. Ejecutar una consulta de prueba simple
 
-Columnas a verificar:
-- user_pseudo_id
-- event_name
-- geo.country
-- device.browser
-- ecommerce.purchase_revenue
-
-Calcule el número y la tasa de valores faltantes por columna,
-y proporcione observaciones sobre la calidad de los datos.
+Consulta de prueba:
+SELECT CURRENT_TIMESTAMP() as current_time,
+       @@project_id as project_id,
+       "conexion_exitosa" as status
 ```
 
-**Resultado esperado:** Se muestra la tasa de valores faltantes por columna y las consideraciones de calidad de datos.
+**Resultado esperado:** Se muestra un mensaje de conexion exitosa y el ID del proyecto.
 
 ---
 
-## 🚀 Step 4: Check Categorical Data Distribution
+## 🚀 Step 4: Access Public Datasets
 
-Verifique la distribucion de eventos y regiones:
+Acceda al conjunto de datos publico de Google (muestra de E-commerce GA4):
 
 Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Configuracion de AskQuestion:**
 ```json
 {
-  "title": "🚀 Step 4: Check Categorical Data Distribution",
+  "title": "🚀 Step 4: Access Public Datasets",
   "questions": [{
     "id": "step_action",
     "prompt": "Que desea hacer con este paso?",
@@ -211,65 +204,20 @@ Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
 
 **Indicaciones tras la seleccion:**
 Entrada:
-```text
-Por favor, analice la distribución de variables categóricas en los datos de GA4.
+```
+Por favor, verifique el acceso al conjunto de datos público de BigQuery
+(muestra de E-commerce GA4).
 
-1. Distribución de tipos de evento (TOP 15)
-   - Nombre del evento, cantidad, usuarios únicos, porcentaje
+Consulta de prueba:
+SELECT
+    COUNT(*) as event_count,
+    COUNT(DISTINCT user_pseudo_id) as unique_users
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210101`
 
-2. Distribución de usuarios por país (TOP 10)
-   - Nombre del país, cantidad de eventos, usuarios únicos, ingreso promedio
-
-3. Uso por tipo de navegador (TOP 10)
-   - Nombre del navegador, cantidad de eventos, porcentaje
-
-Muestre cada resultado de análisis en formato de tabla.
+Por favor, muestre los resultados.
 ```
 
-**Resultado esperado:** La distribucion de cada categoria se muestra en una tabla organizada.
-
----
-
-## 🚀 Step 5: Time Series Analysis
-
-Analice las tendencias diarias y por hora:
-
-Utilice AskQuestion para elegir "Continuar / Solo ver el ejemplo / Omitir".
-
-**Configuracion de AskQuestion:**
-```json
-{
-  "title": "🚀 Step 5: Time Series Analysis",
-  "questions": [{
-    "id": "step_action",
-    "prompt": "Que desea hacer con este paso?",
-    "options": [
-      {"id": "practice", "label": "Continuar"},
-      {"id": "review", "label": "Solo ver el ejemplo"},
-      {"id": "skip", "label": "Omitir"}
-    ]
-  }]
-}
-```
-
-**Indicaciones tras la seleccion:**
-Entrada:
-```text
-Por favor, realice un análisis de series temporales de los datos de GA4.
-
-Período: 2021-01-01 a 2021-01-10
-
-Contenido del análisis:
-1. Agregación diaria
-   - Fecha, total de eventos, usuarios únicos, sesiones, ingresos
-
-2. Tendencias por franja horaria
-   - Cantidad de eventos y usuarios por franja horaria (0-23h)
-
-Muestre los resultados y proporcione observaciones sobre las tendencias.
-```
-
-**Resultado esperado:** Se muestran los datos de series temporales y el analisis de tendencias.
+**Resultado esperado:** Se muestran el recuento de eventos y el recuento de usuarios del conjunto de datos de muestra de GA4.
 
 ---
 
@@ -285,90 +233,80 @@ Utilice AskQuestion para seleccionar el problema y luego siga las indicaciones.
     "id": "trouble",
     "prompt": "Seleccione el problema que corresponda",
     "options": [
-      {"id": "trouble_1", "label": "Query times out"},
-      {"id": "trouble_2", "label": "Quota exceeded error"},
-      {"id": "trouble_3", "label": "Don't know how to handle NULL"},
-      {"id": "trouble_4", "label": "Cannot access nested columns"}
+      {"id": "trouble_1", "label": "gcloud: command not found"},
+      {"id": "trouble_2", "label": "File xxx was not found"},
+      {"id": "trouble_3", "label": "403 Forbidden / Permission denied"},
+      {"id": "trouble_4", "label": "Reauthentication needed"}
     ]
   }]
 }
 ```
 
 
-### Problema 1: "La consulta agota el tiempo de espera"
-**Causa:** El volumen de datos es demasiado grande
+### Problema 1: "gcloud: command not found"
+**Causa:** gcloud CLI no esta instalado
 **Prompt de solucion:**
-```text
-Por favor, mejore el rendimiento de la consulta.
-Considere los siguientes métodos:
-- Reducir el rango de fechas
-- Agregar una cláusula LIMIT
-- Usar muestreo
+```
+Por favor, muestre cómo instalar gcloud CLI (Google Cloud SDK).
+Proporcione los pasos para macOS.
 ```
 
-### Problema 2: "Error de cuota excedida"
-**Causa:** Se ha excedido la cuota de BigQuery
+### Problema 2: "File xxx was not found"
+**Causa:** La variable de entorno GOOGLE_APPLICATION_CREDENTIALS apunta a una ruta invalida
 **Prompt de solucion:**
-```text
-Se produjo un error de cuota de BigQuery.
-Muestre cómo reducir los costos de consulta.
-También muestre cómo verificar el uso actual de la cuota.
+```
+Por favor, verifique la variable de entorno GOOGLE_APPLICATION_CREDENTIALS.
+Si tiene un valor inválido, muestre cómo borrarlo.
 ```
 
-### Problema 3: "No se como manejar los NULL"
-**Causa:** El metodo de agregacion de valores NULL es desconocido
+### Problema 3: "403 Forbidden / Permission denied"
+**Causa:** No tiene permisos de BigQuery
 **Prompt de solucion:**
-```text
-Muestre cómo manejar valores NULL en BigQuery.
-- Contar NULLs con COUNTIF
-- Reemplazar NULLs con COALESCE
-- Convertir a NULL con NULLIF
+```
+Por favor, indique los permisos IAM necesarios para acceder a BigQuery.
+Además, muestre cómo verificar los permisos configurados en la cuenta actual.
 ```
 
-### Problema 4: "No se puede acceder a columnas anidadas"
-**Causa:** Desconoce la sintaxis de tipos STRUCT y ARRAY
+### Problema 4: "Reauthentication needed"
+**Causa:** El token de autenticacion ha expirado
 **Prompt de solucion:**
-```text
-Muestre cómo acceder a columnas anidadas (tipo STRUCT)
-en BigQuery.
-Ejemplo: geo.country, device.browser, ecommerce.purchase_revenue
+```
+El token de autenticación de BigQuery ha expirado.
+Por favor, ejecute la reautenticación.
+```
+
+### Resetting ADC Authentication
+Si `GOOGLE_APPLICATION_CREDENTIALS` apunta a una ruta antigua:
+```bash
+unset GOOGLE_APPLICATION_CREDENTIALS
+gcloud auth application-default login
 ```
 
 ---
 
 ## ✅ Punto de control
-- [ ] Verified table schema
-- [ ] Calculated basic statistics
-- [ ] Checked missing values
-- [ ] Checked categorical data distribution
-- [ ] Analyzed time series data
-- [ ] Understood e-commerce data characteristics
+- [ ] gcloud CLI is installed
+- [ ] Authentication completed with gcloud auth login
+- [ ] ADC configured with gcloud auth application-default login
+- [ ] BigQuery client initialized
+- [ ] Test query executed successfully
+- [ ] Accessed public dataset (GA4 Sample)
 
 ---
 
-## 📚 Common EDA Patterns
+## 📚 Suplementario: Multi-project environment
 
-### Check Distribution
-```sql
-SELECT column_name, COUNT(*) as count
-FROM table
-GROUP BY column_name
-ORDER BY count DESC
+When managing multiple GCP projects:
+
 ```
+Por favor, muestre cómo crear perfiles de configuración de gcloud
+para administrar múltiples proyectos de GCP.
 
-### Time Series Trends
-```sql
-SELECT DATE(timestamp) as date, COUNT(*) as count
-FROM table
-GROUP BY date
-ORDER BY date
-```
+Ejemplo:
+- project-a: entorno de desarrollo
+- project-b: entorno de producción
 
-### Preparation for Correlation Analysis
-```sql
-SELECT column_a, column_b, COUNT(*) as count
-FROM table
-GROUP BY column_a, column_b
+También muestre cómo cambiar entre perfiles.
 ```
 
 
@@ -379,7 +317,7 @@ GROUP BY column_a, column_b
 Los entregables de esta leccion son salidas de terminal.
 
 ### Ejemplo de salida esperada
-```text
+```
 ┌─────────────────────────────────────┐
 │  Resultado de la ejecución               │
 │  Estado: ✅ Éxito                        │
@@ -394,7 +332,7 @@ Los entregables de esta leccion son salidas de terminal.
 ## ✅ Verificacion de finalizacion
 Pegue lo siguiente en el chat para verificar la finalizacion:
 
-```text
+```
 # Verificación de finalización: Verifique que los archivos de salida esperados se hayan generado en la carpeta output/.
 ```
 

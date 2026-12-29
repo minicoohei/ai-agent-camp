@@ -1,6 +1,6 @@
 # コマンドリファレンス完全ガイド
 
-**対応コマンド数**: 222個（レッスン 167個 + ユーティリティ 33個 + トップレベル 22個）
+**対応コマンド数**: 234個（レッスン 168個 + ユーティリティ 33個 + トップレベル 33個）
 
 最終更新: 2026-08-31
 
@@ -52,7 +52,7 @@ Codex と Claude Code では同じ lesson id を使いますが、入口が異�
 
 `.en.md` / `.es.md` は同じ slash command の翻訳版として重複計上しません。
 
-### レッスンコマンド（167個）
+### レッスンコマンド（168個）
 
 #### Module 0（9個）
 
@@ -141,14 +141,15 @@ Codex と Claude Code では同じ lesson id を使いますが、入口が異�
 | `/start-7-7` | SKILL.md駆動のスキル開発 | [`.cursor/commands/lesson/start-7-7.md`](../.cursor/commands/lesson/start-7-7.md) |
 | `/start-7-8` | テスト・デバッグ・イテレーション | [`.cursor/commands/lesson/start-7-8.md`](../.cursor/commands/lesson/start-7-8.md) |
 
-#### Module 8（4個）
+#### Module 8（5個）
 
 | コマンド | 説明 | 定義 |
 |---|---|---|
-| `/start-8-1` | BigQuery接続と認証設定 | [`.cursor/commands/lesson/start-8-1.md`](../.cursor/commands/lesson/start-8-1.md) |
-| `/start-8-2` | EDA（探索的データ分析）の実行 | [`.cursor/commands/lesson/start-8-2.md`](../.cursor/commands/lesson/start-8-2.md) |
-| `/start-8-3` | Marimoノートブックで対話型分析 | [`.cursor/commands/lesson/start-8-3.md`](../.cursor/commands/lesson/start-8-3.md) |
-| `/start-8-4` | データ可視化とダッシュボード作成 | [`.cursor/commands/lesson/start-8-4.md`](../.cursor/commands/lesson/start-8-4.md) |
+| `/start-8-1` | Excel / スプレッドシートから Marimo へ取り込み | [`.cursor/commands/lesson/start-8-1.md`](../.cursor/commands/lesson/start-8-1.md) |
+| `/start-8-2` | BigQuery接続と認証設定 | [`.cursor/commands/lesson/start-8-2.md`](../.cursor/commands/lesson/start-8-2.md) |
+| `/start-8-3` | EDA（探索的データ分析）の実行 | [`.cursor/commands/lesson/start-8-3.md`](../.cursor/commands/lesson/start-8-3.md) |
+| `/start-8-4` | Marimoノートブックで対話型分析 | [`.cursor/commands/lesson/start-8-4.md`](../.cursor/commands/lesson/start-8-4.md) |
+| `/start-8-5` | データ可視化とダッシュボード作成 | [`.cursor/commands/lesson/start-8-5.md`](../.cursor/commands/lesson/start-8-5.md) |
 
 #### Module 9（3個）
 
@@ -399,12 +400,23 @@ Codex と Claude Code では同じ lesson id を使いますが、入口が異�
 | `/update-skills` | upstream からスキルの最新版を取り込む | [`.cursor/commands/utility/update-skills.md`](../.cursor/commands/utility/update-skills.md) |
 | `/video-frame-reader` | Video Frame Reader - 動画キーフレーム抽出 | [`.cursor/commands/utility/video-frame-reader.md`](../.cursor/commands/utility/video-frame-reader.md) |
 
-### トップレベルコマンド（22個）
+### トップレベルコマンド（33個）
 
 | コマンド | Module | 説明 | 定義 |
 |---|---:|---|---|
 | `/cursor-daisuki` | — | 研修スタート - コース教材を自動で開く | [`.cursor/commands/cursor-daisuki.md`](../.cursor/commands/cursor-daisuki.md) |
 | `/env-check` | — | 開発環境の状態をチェック | [`.cursor/commands/env-check.md`](../.cursor/commands/env-check.md) |
+| `/module-4-calendar` | Module 4 | When the user says /module-4-calendar（Module 4 Lesson 4-2 の Calendar を gog calendar で支援） | [`.cursor/commands/module-4-calendar.md`](../.cursor/commands/module-4-calendar.md) |
+| `/module-4-drive` | Module 4 | When the user says /module-4-drive（Module 4 Lesson 4-4 の Google Drive を gog drive で支援） | [`.cursor/commands/module-4-drive.md`](../.cursor/commands/module-4-drive.md) |
+| `/module-4-gas` | Module 4 | When the user says /module-4-gas（Module 4 Lesson 4-6 の GAS と clasp の連携を支援） | [`.cursor/commands/module-4-gas.md`](../.cursor/commands/module-4-gas.md) |
+| `/module-4-gcp-appendix` | Module 4 | When the user says /module-4-gcp-appendix（Module 4 の GCP コンソール手順をチェックリストで支援） | [`.cursor/commands/module-4-gcp-appendix.md`](../.cursor/commands/module-4-gcp-appendix.md) |
+| `/module-4-gcp-quick` | Module 4 | When the user says /module-4-gcp-quick（Module 4 Lesson 4-1 で自分の OAuth JSON を使った gog 認証を支援） | [`.cursor/commands/module-4-gcp-quick.md`](../.cursor/commands/module-4-gcp-quick.md) |
+| `/module-4-gmail` | Module 4 | When the user says /module-4-gmail（Module 4 Lesson 4-3 の Gmail を gog gmail で支援） | [`.cursor/commands/module-4-gmail.md`](../.cursor/commands/module-4-gmail.md) |
+| `/module-4-google-auth` | Module 4 | When the user says /module-4-google-auth（Module 4 Lesson 4-1 の Google 認証と Gmail / Calendar の動作確認を支援） | [`.cursor/commands/module-4-google-auth.md`](../.cursor/commands/module-4-google-auth.md) |
+| `/module-4-sheets` | Module 4 | When the user says /module-4-sheets（Module 4 Lesson 4-5 の Google Sheets を gog sheets で支援） | [`.cursor/commands/module-4-sheets.md`](../.cursor/commands/module-4-sheets.md) |
+| `/module-5-pptx-analyzer` | Module 5 | When the user says /module-5-pptx-analyzer（Module 5 の pptx-analyzer による PPTX 構造解析を支援） | [`.cursor/commands/module-5-pptx-analyzer.md`](../.cursor/commands/module-5-pptx-analyzer.md) |
+| `/module-5-pptx-converter` | Module 5 | When the user says /module-5-pptx-converter（Module 5 の pptx-converter によるテンプレート変換を支援） | [`.cursor/commands/module-5-pptx-converter.md`](../.cursor/commands/module-5-pptx-converter.md) |
+| `/module-5-pptx-creator` | Module 5 | When the user says /module-5-pptx-creator（Module 5 の pptx-creator による PPTX 生成を支援） | [`.cursor/commands/module-5-pptx-creator.md`](../.cursor/commands/module-5-pptx-creator.md) |
 | `/module-18-calendar` | Module 18 | Module 18 Lesson 4-2 — Calendar（calendar_ops / gog calendar）をプロンプトで支援 | [`.cursor/commands/module-18-calendar.md`](../.cursor/commands/module-18-calendar.md) |
 | `/module-18-drive` | Module 18 | Module 18 Lesson 4-4 — Google Drive（drive_ops / gog drive）をプロンプトで支援 | [`.cursor/commands/module-18-drive.md`](../.cursor/commands/module-18-drive.md) |
 | `/module-18-gas` | Module 18 | Module 18 Lesson 4-6 — GAS × clasp 統合をプロンプトで支援 | [`.cursor/commands/module-18-gas.md`](../.cursor/commands/module-18-gas.md) |

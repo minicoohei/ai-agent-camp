@@ -16,7 +16,7 @@ shared_top_level=0
 
 is_shared_top_level_command() {
     case "$1" in
-        setup-api-key*.md|check-setup*.md|verify-module*.md|next_lesson*.md|module-18-*.md)
+        setup-api-key*.md|check-setup*.md|verify-module*.md|next_lesson*.md|module-4-*.md|module-5-*.md|module-18-*.md)
             return 0
             ;;
         *)

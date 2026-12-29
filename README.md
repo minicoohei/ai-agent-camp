@@ -128,7 +128,7 @@ Democratize AI agents from "tools for specialists" to "tools everyone can use," 
 - **Comprehensive Curriculum**
   - Official web catalog at [ai-agent.camp](https://ai-agent.camp) (as of 2026-08-31): **47 modules**, FAQ study time about **50–60 hours**
   - This repository: 26 Foundation chapters, 6 Setup chapters, 26 core modules (numbered 1–25 and 29; 26–28 unused), 4 practice chapters — **62** course chapters
-  - 138 runnable `start-*` lessons in [`courses/lessons.manifest.yaml`](courses/lessons.manifest.yaml)
+  - 139 runnable `start-*` lessons in [`courses/lessons.manifest.yaml`](courses/lessons.manifest.yaml)
   - `course.yaml` estimates **50 hours**; the public FAQ uses 50–60 hours for the full web catalog
 
 - **Security and Best Practices**
@@ -302,7 +302,7 @@ codex
 >
 > [AI Agent Camp](https://ai-agent.camp) is the official web course. As of 2026-08-31 the public catalog lists **47 modules**, and the FAQ estimates about **50–60 hours** to finish. A 24/7 AI tutor and a desktop app for environment setup are available on the site.
 >
-> This repository is the Cursor / Claude Code / Codex workspace for the same curriculum. It ships **138** `start-*` lessons (see `courses/lessons.manifest.yaml`). Copilot / ACP is not a first-class track here.
+> This repository is the Cursor / Claude Code / Codex workspace for the same curriculum. It ships **139** `start-*` lessons (see `courses/lessons.manifest.yaml`). Copilot / ACP is not a first-class track here.
 >
 > 👉 **[Start learning at ai-agent.camp](https://ai-agent.camp)**
 
@@ -398,7 +398,7 @@ Acquire skills you can use in real work. Lesson counts below match `courses/less
 | **5** | **PPTX Analysis & Editing** | pptx-analyzer, pptx-creator, pptx-converter | 2 | ★★ |
 | **6** | **Agent Development** | Commands/Skills creation, customization | 9 | ★★★★ |
 | **7** | **Skills & Commands** | Skill design, SKILL.md implementation, testing, design patterns | 8 | ★★★★ |
-| **8** | **Data Analysis & EDA** | data-analyst, BigQuery, Marimo | 4 | ★★★ |
+| **8** | **Data Analysis & EDA** | data-analyst, BigQuery, Marimo | 5 | ★★★ |
 | **9** | **Slack Integration** | slack-search, check-inbox, task-manager | 3 | ★ |
 | **10** | **GAS Automation** | gas-clasp-ops, Calendar, Sheets | 4 | ★★★ |
 | **11** | **GitHub Actions** | Workflow, Secrets, CI/CD | 5 | ★★★ |
@@ -418,7 +418,7 @@ Acquire skills you can use in real work. Lesson counts below match `courses/less
 | **25** | **Google Ads** | Google Ads API | 1 | ★★ |
 | **29** | **slide-forge** | Slide generation and revision | 4 | ★★ |
 
-**This repository:** 138 `start-*` lessons (including Module 0 setup). **Web course catalog** ([ai-agent.camp](https://ai-agent.camp), as of 2026-08-31): 47 modules; FAQ study time about 50–60 hours.
+**This repository:** 139 `start-*` lessons (including Module 0 setup). **Web course catalog** ([ai-agent.camp](https://ai-agent.camp), as of 2026-08-31): 47 modules; FAQ study time about 50–60 hours.
 
 ### Learning Options
 
@@ -488,7 +488,7 @@ ai-agent-camp/
 │   │   ├── /start-5-1 ~ /start-5-2     # Module 5: PPTX
 │   │   ├── /start-6-1 ~ /start-6-9     # Module 6: Agent Development
 │   │   ├── /start-7-1 ~ /start-7-8     # Module 7: Skills/Commands
-│   │   ├── /start-8-1 ~ /start-8-4     # Module 8: Data Analysis
+│   │   ├── /start-8-1 ~ /start-8-5     # Module 8: Data Analysis
 │   │   ├── /start-9-1 ~ /start-9-3     # Module 9: Slack
 │   │   ├── /start-10-1 ~ /start-10-4   # Module 10: GAS
 │   │   ├── /start-11-1 ~ /start-11-5   # Module 11: GitHub Actions
